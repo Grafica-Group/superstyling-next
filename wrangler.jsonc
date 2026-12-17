@@ -2,7 +2,8 @@
 // - top level: «superstyling-site», production, serving superstyling.dev and www (the same Worker and routes as the static site it
 //   replaces; the way back is `wrangler rollback <version id>` to the last static version, deploy/ROLLBACK-2517.md).
 // - env.preview: «superstyling-next», the workers.dev preview, noindex (cf-worker.mjs adds X-Robots-Tag on workers.dev hosts).
-// - env.staging: «superstyling-staging», no route, where the cutover and its rollback are rehearsed.
+// - env.staging: «superstyling-staging», no route, where the cutover and its rollback are rehearsed; it reads production's D1, the
+//   database the cutover will read, and writes nothing to it but the tag cache's revalidation times.
 // The contact form sends only where CONTACT_OPEN is "yes": production. On preview and staging a valid form answers 503 and sends nothing.
 // No credential and no address is here. Two Worker secrets, set with `wrangler secret put` and never written to a file in this
 // repository: REVALIDATE_SECRET (the HMAC key of /api/revalidate) and CONTACT_TO_ADDR (the one verified Email Routing destination
@@ -57,8 +58,8 @@
       "ratelimits": [{ "name": "CONTACT_RL", "namespace_id": "2518", "simple": { "limit": 3, "period": 60 } }],
       "vars": { "CONTACT_OPEN": "no", "NEXT_INC_CACHE_R2_PREFIX": "staging" },
       "d1_databases": [
-        { "binding": "DB", "database_name": "superstyling-cases-preview", "database_id": "24045895-0da0-43ce-a55c-c1d6e22438e6", "migrations_dir": "migrations" },
-        { "binding": "NEXT_TAG_CACHE_D1", "database_name": "superstyling-cases-preview", "database_id": "24045895-0da0-43ce-a55c-c1d6e22438e6", "migrations_dir": "migrations" }
+        { "binding": "DB", "database_name": "superstyling-cases", "database_id": "446ee563-106d-4fd2-9afe-13e16f02b700", "migrations_dir": "migrations" },
+        { "binding": "NEXT_TAG_CACHE_D1", "database_name": "superstyling-cases", "database_id": "446ee563-106d-4fd2-9afe-13e16f02b700", "migrations_dir": "migrations" }
       ],
       "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "superstyling-next-cache" }],
       "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "superstyling-staging" }],

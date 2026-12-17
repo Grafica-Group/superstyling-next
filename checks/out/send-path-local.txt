@@ -1,0 +1,4 @@
+# Local send path on workerd (wrangler dev --local, Miniflare's simulated send_email; destination test@example.com, nothing sent)
+first POST: 200, message written to .wrangler/tmp/email/…/*.eml with these headers:
+posts 2 to 4 inside the minute: 200, 200, 429
+before the fix: 502, log «Failed to load external module cloudflare:email: Error: Dynamic require of "cloudflare:email" is not supported»

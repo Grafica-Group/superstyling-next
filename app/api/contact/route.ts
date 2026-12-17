@@ -1,14 +1,19 @@
 // POST /api/contact: the form's Route Handler. The logic is lib/contact.ts; this file joins it to the Worker's bindings.
-// `cloudflare:email` exists only in workerd, so it is imported when a request arrives: Next's build evaluates this module in Node.
+// EmailMessage comes from cf-worker.mjs: `cloudflare:email` exists only in workerd, Next's build evaluates this module in Node, and
+// the Next server bundle cannot load it at run time («Dynamic require of "cloudflare:email" is not supported», measured on workerd).
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { handleContact } from '@/lib/contact';
+import { EMAIL_MESSAGE } from '@/lib/email-message';
 
 export const dynamic = 'force-dynamic';
 
+type EmailMessageClass = new (from: string, to: string, raw: string) => unknown;
+
 async function answer(request: Request) {
   const { env } = await getCloudflareContext({ async: true });
-  return handleContact(request, env, async (from, to, raw) => {
-    const { EmailMessage } = await import('cloudflare:email');
+  return handleContact(request, env, (from, to, raw) => {
+    const EmailMessage = (globalThis as Record<symbol, unknown>)[EMAIL_MESSAGE] as EmailMessageClass | undefined;
+    if (!EmailMessage) throw new Error('EmailMessage was not provided by the Worker entry');
     return new EmailMessage(from, to, raw);
   });
 }
