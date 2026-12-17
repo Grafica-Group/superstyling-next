@@ -1,0 +1,34 @@
+# Headers for every answer. Production (superstyling.dev, www) is indexable since Commission 1732; no third-party origin is allowed at all.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests
+
+# Only the Worker's workers.dev addresses (its root and every preview or version address) stay out of search results.
+https://:host.:account.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# C1876 (three) and C1890 (six more): the recreations of restaurant and club home pages are portfolio pieces, never search results, on every host (the page also says
+# noindex in its own <meta name="robots">). One rule per recreation: one splat per rule.
+/work/gotts-roadside/site/*
+  X-Robots-Tag: noindex, nofollow
+/work/sapphire-beach-club/site/*
+  X-Robots-Tag: noindex, nofollow
+/work/the-blvd/site/*
+  X-Robots-Tag: noindex, nofollow
+/work/coopers-cut/site/*
+  X-Robots-Tag: noindex, nofollow
+/work/mm-by-morimoto/site/*
+  X-Robots-Tag: noindex, nofollow
+/work/mr-chow/site/*
+  X-Robots-Tag: noindex, nofollow
+/work/three-maries-jazz-club/site/*
+  X-Robots-Tag: noindex, nofollow
+/work/gerber-group/site/*
+  X-Robots-Tag: noindex, nofollow
+/work/clydes/site/*
+  X-Robots-Tag: noindex, nofollow

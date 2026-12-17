@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# pre-commit — gitleaks over the index, before the commit exists. `--redact` keeps the value off
+# the screen; `-v` says which rule and which file.
+# Exit 2 on a finding or on a missing gitleaks: a check that cannot run does not approve.
+#
+# Negative control — a decoy shaped like a GitHub token, generated, never written literally here:
+#   python3 -c "import random,string; print('token: gh'+'p_'+''.join(random.choices(string.ascii_letters+string.digits,k=36)))" > zzq-decoy.txt
+#   git add -f zzq-decoy.txt && git commit -m "must be refused"    # refused, rule github-pat
+#   git rm --cached zzq-decoy.txt && rm zzq-decoy.txt
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "pre-commit: REFUSED — gitleaks is not installed, so the index was not checked." >&2
+    exit 2
+fi
+
+if ! gitleaks git --staged --no-banner --redact -v; then
+    echo >&2
+    echo "pre-commit: REFUSED — gitleaks found something in the index; rule and file are above." >&2
+    echo "  A false positive goes to .gitleaksignore with its reason. A real secret leaves the index AND is rotated." >&2
+    exit 2
+fi
+exit 0

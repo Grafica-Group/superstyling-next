@@ -1,0 +1,40 @@
+{
+  "name": "superstyling-next",
+  "version": "1.0.0",
+  "private": true,
+  "description": "superstyling.dev on Next.js App Router, rendered on the server and served by OpenNext on Cloudflare Workers, with D1 and ISR.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "cf:build": "opennextjs-cloudflare build",
+    "parity": "node checks/parity.mjs",
+    "prebuild": "node scripts/versions.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@opennextjs/cloudflare": "1.21.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.175.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261210.1": true
+  }
+}

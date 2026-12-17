@@ -1,0 +1,38 @@
+.rs-0{background-image: url('../img/7369_DSC6309_th.avif') !important;background-position: 51.0% 41.0% !important}
+.rs-1{background-image: url('../img/19392_DSC6320_th.avif') !important;background-position: 50.0% 68.0% !important}
+.rs-2{background-image: url('../img/18528_DSC6274_th_1.avif') !important;background-position: 49.0% 59.0% !important}
+.rs-3{background-image: url('../img/91533Untitled_document_-_Google_Docs_2023-06-07_at_2.17.30_PM.avif') !important;background-position: 51.0% 6.0% !important}
+.rs-4{background-image: url('../img/88870PR-morimito_eater.avif') !important;background-position: 50.0% 50.0% !important}
+.rs-5{background-image: url('../img/16073PR-morimoto_total_food_service.avif') !important;background-position: 50.0% 50.0% !important}
+.rs-6{background-image: url('../img/3819PR-morimoto.avif') !important;background-position: 50.0% 50.0% !important}
+/* MM by Morimoto: the hero gallery is a slider driven by BentoBox's scripts; without them the first slide stands alone, full height. */
+.hero--gallery .gallery{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.hero--gallery .gallery li{list-style:none;position:absolute;inset:0}
+.hero--gallery .gallery li:not(:first-child){display:none}
+.hero--gallery .gallery__item{position:absolute;inset:0;background-size:cover;background-position:center}
+
+/* band.css — the band on every recreation (Commission 1876): fixed, not dismissible, names the page a recreation, carries the credit
+   line and links to the live site and the case study. Its own face, colours and sizes, so no theme rule can restyle it. */
+/* The icon faces the theme names (Font Awesome 4.7 and Font Awesome 6 Free Brands, both SIL OFL fonts), self-hosted: the capture
+   took them from a third-party host the site's CSP refuses. FA 4 has no TikTok, so that one glyph comes from FA 6 Brands. */
+@font-face{font-family:"FontAwesome";src:url(../fonts/fontawesome-webfont.woff2) format("woff2");font-weight:normal;font-style:normal;font-display:block}
+@font-face{font-family:"FA Brands";src:url(../fonts/fa-brands-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
+.fa-tiktok:before{font-family:"FA Brands" !important;content:"\e07b" !important}
+@font-face{font-family:"SS Band";src:url(/fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ss-band-h:52px}
+body.ss-recreation{padding-bottom:var(--ss-band-h) !important}
+.ss-recreation .mobi-footer--sticky{bottom:var(--ss-band-h) !important}
+.ss-band{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;box-sizing:border-box;margin:0;
+  display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:14px 24px;
+  background:#35012C;color:#fff;border-top:2px solid #6BFFFD;font:400 14px/1.35 "SS Band",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left}
+.ss-band p{margin:0;padding:0;font:inherit;color:inherit}
+.ss-band strong{font-weight:700;color:#6BFFFD}
+.ss-band__go{display:flex;gap:20px;flex-wrap:wrap}
+.ss-band a{color:#fff !important;font:600 14px/1.35 "SS Band",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0}
+.ss-band a:hover,.ss-band a:focus-visible{color:#6BFFFD !important}
+.ss-band a:focus-visible{outline:2px solid #6BFFFD;outline-offset:3px}
+@media (max-width:760px){
+  :root{--ss-band-h:84px} /* the fallback; js/nav.js sets the band's real height */
+  .ss-band{padding:8px 16px;gap:4px 16px;font-size:13px}
+  .ss-band a{font-size:13px}
+}
