@@ -4,7 +4,12 @@
 // 2. Next's client runtime is removed from every HTML page: its inline RSC scripts, its /_next/ scripts and their preloads. No page
 //    uses a client component (tests/unit/no-client.test.ts fails if one appears), so React would only hydrate markup that site.js
 //    then changes; the browser gets the static site's two scripts and nothing else, and `script-src 'self'` holds.
-// 3. A workers.dev address (the preview, staging, every version address) is noindex, as public/_headers says for the static files.
+// 3. Addresses answer as the static site's did (Workers static assets, html_handling auto-trailing-slash): a page address without its
+//    final slash is a 307 to it; «x.html» and «x/index.html» are a 307 to the page; under /api/ only /api/contact and /api/revalidate
+//    exist, exactly so, and anything else there is the 404 page.
+// 4. A 404 is the prerendered 404 page of its language (/lost/ or /es/lost/, status 404; asked for directly, they answer 404 too): Next 16 renders a dynamic notFound() only in
+//    the browser, from the runtime removed in 2.
+// 5. A workers.dev address (the preview, staging, every version address) is noindex, as public/_headers says for the static files.
 import { default as handler } from './.open-next/worker.js';
 
 const PAGE_HEADERS = {
@@ -38,8 +43,35 @@ export function finish(request, response) {
   return res;
 }
 
+const API = new Set(['/api/contact', '/api/revalidate']);
+const redirect = (url, path) => new Response(null, { status: 307, headers: { Location: path + url.search } });
+
+// what reaches Next: the request itself, or another address for it; or the answer given here
+export function route(request) {
+  const url = new URL(request.url), p = url.pathname;
+  if (p.startsWith('/api/') || p === '/api') {
+    if (API.has(p)) return request;
+    return new Request(new URL('/404-not-a-page/', url), { method: 'GET', headers: request.headers });
+  }
+  if (p.endsWith('.html')) return redirect(url, p.replace(/(?:^|\/)index\.html$/, '/').replace(/\.html$/, '') || '/');
+  const last = p.slice(p.lastIndexOf('/') + 1);
+  if (!p.endsWith('/') && !last.includes('.')) return redirect(url, p + '/');
+  return request;
+}
+
+const LOST = { en: '/lost/', es: '/es/lost/' };
+const lostPath = p => (p === '/es/' || p.startsWith('/es/') ? LOST.es : LOST.en);
+
 export default {
   async fetch(request, env, ctx) {
-    return finish(request, await handler.fetch(request, env, ctx));
+    const r = route(request);
+    if (r instanceof Response) return finish(request, r);
+    let res = await handler.fetch(r, env, ctx);
+    const p = new URL(r.url).pathname;
+    if (res.status === 404 || p === LOST.en || p === LOST.es) {
+      const page = p === LOST.en || p === LOST.es ? res : await handler.fetch(new Request(new URL(lostPath(p), r.url), { headers: r.headers }), env, ctx);
+      res = new Response(page.body, { status: 404, headers: page.headers });
+    }
+    return finish(request, res);
   },
 };
