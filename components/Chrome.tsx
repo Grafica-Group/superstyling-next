@@ -17,7 +17,8 @@ export function Bar({ lang, twinPath, home }: BarProps) {
           : <><a href={route('services', lang)}>{t.navServices}</a><a href={route('work', lang)}>{t.navWork}</a><a href={route('studio', lang)}>{t.fgStudio}</a></>}
       </nav>
       <button className="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><span className="vh">{t.menu}</span><i></i><i></i><i></i></button>
-      <a className="lang" id="lang" href={twinPath} hrefLang={t.other} lang={t.other} aria-label={t.otherName}>{t.otherShort}</a>
+      {/* C2517: the name starts with the visible «ES»/«EN» (WCAG 2.5.3, label in name); the static site's was «Español» alone */}
+      <a className="lang" id="lang" href={twinPath} hrefLang={t.other} lang={t.other} aria-label={`${t.otherShort}, ${t.otherName}`}>{t.otherShort}</a>
       <a className="btn btn-cyan bar-cta" href={home ? '#contact' : route('contact', lang)}>{t.barCta}</a>
     </header>
   );

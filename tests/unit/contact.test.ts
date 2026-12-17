@@ -9,7 +9,7 @@ const post = (body: unknown, headers: Record<string, string> = {}) => new Reques
   body: typeof body === 'string' ? body : JSON.stringify(body),
 });
 function env(over: Partial<ContactEnv> = {}, allow = true) {
-  const send = vi.fn(async () => undefined), limit = vi.fn(async () => ({ success: allow }));
+  const send = vi.fn(async (_m: unknown) => undefined), limit = vi.fn(async (_o: { key: string }) => ({ success: allow }));
   return { e: { CONTACT_OPEN: 'yes', CONTACT_TO_ADDR: 'inbox@example.com', CONTACT: { send }, CONTACT_RL: { limit }, ...over } as ContactEnv, send, limit };
 }
 const make = (from: string, to: string, raw: string) => ({ from, to, raw });

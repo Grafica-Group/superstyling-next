@@ -207,9 +207,10 @@ const U = {
 const ext = 'target="_blank" rel="noopener"';
 const tags = (p: Project, l: Lang) => `<p class="tags">${p.tags[l].map(t => `<span>${t}</span>`).join('')}</p>`;
 
+// C2517: the picture's link is named as the home's cards are (WCAG 2.4.4 and 4.1.2); on the static site it had no name (alt="")
 function workCard(p: Project, l: Lang, i: number) {
   const u = U[l], href = need(ROUTES[p.key], 'route')[l];
-  return `<li class="wcard reveal" id="${p.slug}"><a class="wshot" href="${href}"><img src="${p.img}" width="1200" height="750" alt="" loading="${i < 2 ? 'eager' : 'lazy'}"></a>
+  return `<li class="wcard reveal" id="${p.slug}"><a class="wshot" href="${href}" aria-label="${p.name.replace("'", '&#39;')}, ${u.caseLink}"><img src="${p.img}" width="1200" height="750" alt="" loading="${i < 2 ? 'eager' : 'lazy'}"></a>
 <p class="meta">${p.meta[l]}</p><h2>${p.name.replace("'", '’')}</h2><p class="wline">${p.line[l]}</p>${tags(p, l)}
 <p class="go"><a href="${href}">${u.caseLink}</a></p></li>`;
 }
