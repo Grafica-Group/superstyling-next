@@ -24,16 +24,21 @@ export const PAGE_HEADERS = {
 const isNext = v => typeof v === 'string' && v.startsWith('/_next/');
 const stripper = () => new HTMLRewriter()
   .on('script', { element(e) { const src = e.getAttribute('src'); if (src === null || isNext(src)) e.remove(); } })
+  .on('meta', { element(e) { const n = e.getAttribute('name'); if (n === 'twitter:title' || n === 'twitter:description') e.remove(); } }) // the static site had twitter:card only
   .on('link', { element(e) { const rel = e.getAttribute('rel') || ''; if ((rel === 'preload' || rel === 'modulepreload') && isNext(e.getAttribute('href'))) e.remove(); } });
 
 export function finish(request, response) {
   const host = new URL(request.url).hostname, html = (response.headers.get('content-type') || '').startsWith('text/html');
   let res = response;
+  const api = new URL(request.url).pathname.startsWith('/api/');
   if (html) {
     res = stripper().transform(response);
     res = new Response(res.body, res);
-    for (const [k, v] of Object.entries(PAGE_HEADERS)) res.headers.set(k, v);
     res.headers.delete('link'); // Next's preload hints for its own scripts
+  }
+  if (!api) { // every answer but the API's carries public/_headers' set, as every answer of the static site did (redirects, sitemap)
+    if (res === response) res = new Response(response.body, response);
+    for (const [k, v] of Object.entries(PAGE_HEADERS)) res.headers.set(k, v);
   }
   if (host.endsWith('.workers.dev')) {
     if (res === response) res = new Response(response.body, response);

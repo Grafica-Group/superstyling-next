@@ -5,9 +5,9 @@
 // - env.staging: «superstyling-staging», no route, where the cutover and its rollback are rehearsed; it reads production's D1, the
 //   database the cutover will read, and writes nothing to it but the tag cache's revalidation times.
 // The contact form sends only where CONTACT_OPEN is "yes": production. On preview and staging a valid form answers 503 and sends nothing.
-// No credential and no address is here. Two Worker secrets, set with `wrangler secret put` and never written to a file in this
-// repository: REVALIDATE_SECRET (the HMAC key of /api/revalidate) and CONTACT_TO_ADDR (the one verified Email Routing destination
-// the form sends to; Cloudflare refuses any other).
+// No credential and no address is here. REVALIDATE_SECRET (the HMAC key of /api/revalidate) is a Worker secret, set by the
+// site's owner with `wrangler secret put` (a reserved act; until then the route answers 503). CONTACT_TO_ADDR (the one verified
+// Email Routing destination of the form) is a plain var passed on every production deploy: deploy/ROLLBACK-2517.md, «The deploy».
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "superstyling-site",

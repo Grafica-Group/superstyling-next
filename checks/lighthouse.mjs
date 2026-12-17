@@ -1,6 +1,7 @@
 // checks/lighthouse.mjs: Lighthouse mobile performance at or above 95 on the home pages.
 // Usage: node checks/lighthouse.mjs <origin> [extra lighthouse flags…]   (pages: / and /es/; Lighthouse 13.9.0 through npx)
-// Exit 0 every page at or above 95 · 1 one below · 2 could not run. Red: the same run with --throttling.cpuSlowdownMultiplier=20.
+// Exit 0 every page at or above 95 · 1 one below · 2 could not run. Red: the same run on a slow network, --throttling.rttMs=3000 --throttling.throughputKbps=40 (55, exit 1). A 20x CPU slowdown
+// was tried first and stayed at 100: the page runs almost no script, so it was not a red. Indexability is checks/indexing.mjs.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const [origin, ...extra] = process.argv.slice(2), MIN = 95;

@@ -31,6 +31,7 @@ So a rollback across the change of bindings (B adds D1, R2 and a service binding
 
 ```sh
 node checks/parity.mjs --save checks/out/parity-production-before.json     # the static site's 45 reads, just before
+node checks/indexing.mjs --save checks/out/indexing-production-before.json  # its robots.txt and sitemap
 npx opennextjs-cloudflare build
 npx opennextjs-cloudflare deploy -- --var CONTACT_TO_ADDR:<the verified destination, as in superstyling's wrangler.jsonc>
 ```
@@ -55,9 +56,18 @@ What the rollback leaves in place, harmless and unused by the static version: th
 
 ## The audience read after the deploy
 
-1. `wrangler deployments status --name superstyling-site`: the new version at 100 %.
-2. `node checks/parity.mjs --from checks/out/parity-production-before.json https://superstyling.dev`: GREEN 45/45; and
-   www.superstyling.dev answering the same.
-3. `node checks/api.mjs https://superstyling.dev`: exit 0 (every request refused before a send).
-4. `BASE=https://superstyling.dev node checks/overlap.mjs`: 0 findings at six widths, 375 among them (the phone read).
-5. `node checks/lighthouse.mjs https://superstyling.dev`: performance at or above 95 on / and /es/; SEO 100 (indexable again).
+Each step is a stop: a red rolls back (the command above) before anything else is done.
+1. `wrangler deployments status --name superstyling-site`: the new version at 100 %; `wrangler versions view <id> --name
+   superstyling-site`: `CONTACT_OPEN` "yes" and `CONTACT_TO_ADDR` set. Without the var the form answers 503.
+2. `node checks/parity.mjs --from checks/out/parity-production-before.json https://superstyling.dev`: GREEN 45/45; and the same
+   with `https://www.superstyling.dev` as the target.
+3. `node checks/indexing.mjs https://superstyling.dev checks/out/indexing-production-before.json` and the same for www: GREEN
+   (no X-Robots-Tag on pages, the recreations noindex, robots.txt and the 34 sitemap addresses unchanged). Its red is any
+   workers.dev address.
+4. `node checks/api.mjs https://superstyling.dev`: exit 0 (every request refused before a send).
+5. `BASE=https://superstyling.dev node checks/overlap.mjs`: 0 findings at six widths, 375 among them (the phone read).
+6. `node checks/lighthouse.mjs https://superstyling.dev`: performance at or above 95 on / and /es/.
+
+What no read here can prove: that an enquiry is delivered. A real send is reserved to Luis. The send path was run on a deployed
+Worker without a send (staging, the gate open, an unverified destination: Cloudflare refused it, «destination address is not a
+verified address», 17/12 06:04Z), and the destination and sender are the ones the static site used.

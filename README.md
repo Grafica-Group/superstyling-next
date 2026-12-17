@@ -95,15 +95,29 @@ Their output is in `checks/out/`.
 | `npx vitest run` | `/api/contact`'s every answer with its bindings stubbed (429 included, no send), the revalidation gate, the content, the edge rules | the 429 answer changed to 428: exit 1 on that test |
 | `npx playwright test` | every page at desktop and phone size: status, `lang`, only the two site scripts, no console error, axe WCAG 2.2 AA; the menu, the rolling headline, the language link, the form (always intercepted) | the same suite on the static site's markup: exit 1, two accessibility defects it had |
 | `node checks/api.mjs <origin>` | 405, 403, 400, 400 and 404 from the deployed API, each refused before any send | `--plant`: exit 1 |
+| `node checks/indexing.mjs <origin> <file>` | pages indexable, recreations noindex, robots.txt and the 34 sitemap addresses as before | any workers.dev address: exit 1 |
+| `node checks/checklist.mjs <origin>` | the Design Reviewer Checklist items a machine can measure: favicon, one first h1, no repeated picture, no sideways scroll at its breakpoints, Tab focus visible, two bar CTAs at most on a phone | `PLANT=1` removes every focus state: 334 findings, exit 1 |
 | `node checks/isr.mjs <origin> <path> <probe> old\|new` | a changed D1 row is not served until the page is revalidated, then is | the `new` read right after the change: exit 1 |
 | `node checks/lighthouse.mjs <origin>` | Lighthouse mobile performance at or above 95 on `/` and `/es/` | a 3,000 ms, 40 kbps network: 55, exit 1 |
 | `BASE=<origin> node checks/overlap.mjs` | no heading overlaps text or a shape, none leaves its box, on 36 pages at 1920 to 375 px | `BREAK=1`: exit 1, both kinds found |
 
 ## What differs from the static site
 
-Two accessible names, both inherited defects that axe reports as WCAG failures on the static site, with no visible change:
-the language link is named «ES, Español» (it was «Español», while it shows «ES»), and the picture link of each card on Work is named
-like the home's cards (it had no name). Parity does not read accessible names, and reads green.
+Nothing a visitor reads or sees: parity holds the status, `lang`, title, canonical, hreflang and visible text of all 45 addresses,
+and the overlap and Playwright checks hold the layout and the behaviour. In the markup and headers, measured against production
+(C2517's critic, 36 pages):
+
+- **Two accessible names, fixed on purpose.** Both are inherited defects axe reports as WCAG failures on the static site: the
+  language link is named «ES, Español» (it was «Español», while it shows «ES»), and each card's picture link on Work is named like
+  the home's cards (it had no name).
+- **Added by React and Next, kept:** preload hints for `site.css` and the bar's logo, `crossorigin=""` written on the font
+  preloads, and the response headers `Vary: rsc, …` and `x-nextjs-cache` / `x-nextjs-prerender` / `x-nextjs-stale-time` on pages.
+  None changes what is shown or indexed; `x-nextjs-cache` is how the ISR checks and the rollback read tell the builds apart.
+- **Removed, to match:** the `twitter:title` and `twitter:description` tags Next derives from Open Graph (the static site had
+  `twitter:card` only), and Next's own scripts (see «No React in the browser»). Redirects and the sitemap carry the static site's
+  header set, as every answer of the static site did.
+- **The contact binding** no longer names its destination in the config (the repository is meant to be public); the destination is
+  a var passed at deploy and read back from the version. The sender restriction is unchanged.
 
 ## Deploy and the way back
 
@@ -112,8 +126,8 @@ like the home's cards (it had no name). Parity does not read accessible names, a
 ## Known limits
 
 - **On-demand revalidation on a deployed Worker is not yet exercised.** Its key is a secret, and setting a secret is reserved to
-  the site's owner; until it is set the route answers 503. The gate is covered by unit tests; the time-based revalidation on the
-  Workers runtime is exercised on the preview (`checks/out/isr-preview.txt`).
+  the site's owner; until it is set the route answers 503. The gate is covered by unit tests; signed revalidation is exercised end to end on local workerd
+  (`checks/out/revalidate-local-workerd.txt`), and time-based revalidation on the deployed preview (`checks/out/isr-preview.txt`).
 - Lighthouse reports one advisory audit, `heading-order` (the services list goes from `h2` to `h3`), inherited and not part of
   WCAG AA; changing heading levels would change the design.
 - The memory queue regenerates a stale page in the isolate that served it; a site with heavy traffic would use the Durable Object
