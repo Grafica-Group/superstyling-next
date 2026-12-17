@@ -1,0 +1,336 @@
+checklist: https://superstyling-next.luis-gallego.workers.dev, 34 pages, 334 finding(s)
+  /: Tab stop 1 (a.brand ) shows no focus state
+  /: Tab stop 2 (a Services) shows no focus state
+  /: Tab stop 3 (a Work) shows no focus state
+  /: Tab stop 4 (a Process) shows no focus state
+  /: Tab stop 5 (a.lang ES) shows no focus state
+  /: Tab stop 8 (a.more See the work) shows no focus state
+  /: Tab stop 9 (a.shot ) shows no focus state
+  /: Tab stop 10 (a Read the case study) shows no focus state
+  /: Tab stop 11 (a.shot ) shows no focus state
+  /: Tab stop 12 (a Read the case study) shows no focus state
+  /es/: Tab stop 1 (a.brand ) shows no focus state
+  /es/: Tab stop 2 (a Servicios) shows no focus state
+  /es/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/: Tab stop 4 (a Proceso) shows no focus state
+  /es/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/: Tab stop 8 (a.more Ver los trabajos) shows no focus state
+  /es/: Tab stop 9 (a.shot ) shows no focus state
+  /es/: Tab stop 10 (a Leer el caso) shows no focus state
+  /es/: Tab stop 11 (a.shot ) shows no focus state
+  /es/: Tab stop 12 (a Leer el caso) shows no focus state
+  /work/: Tab stop 1 (a.brand ) shows no focus state
+  /work/: Tab stop 2 (a Services) shows no focus state
+  /work/: Tab stop 3 (a Work) shows no focus state
+  /work/: Tab stop 4 (a Studio) shows no focus state
+  /work/: Tab stop 5 (a.lang ES) shows no focus state
+  /work/: Tab stop 7 (a.wshot ) shows no focus state
+  /work/: Tab stop 8 (a Read the case study) shows no focus state
+  /work/: Tab stop 9 (a.wshot ) shows no focus state
+  /work/: Tab stop 10 (a Read the case study) shows no focus state
+  /work/: Tab stop 11 (a.wshot ) shows no focus state
+  /work/: Tab stop 12 (a Read the case study) shows no focus state
+  /es/trabajos/: Tab stop 1 (a.brand ) shows no focus state
+  /es/trabajos/: Tab stop 2 (a Servicios) shows no focus state
+  /es/trabajos/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/trabajos/: Tab stop 4 (a Estudio) shows no focus state
+  /es/trabajos/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/trabajos/: Tab stop 7 (a.wshot ) shows no focus state
+  /es/trabajos/: Tab stop 8 (a Leer el caso) shows no focus state
+  /es/trabajos/: Tab stop 9 (a.wshot ) shows no focus state
+  /es/trabajos/: Tab stop 10 (a Leer el caso) shows no focus state
+  /es/trabajos/: Tab stop 11 (a.wshot ) shows no focus state
+  /es/trabajos/: Tab stop 12 (a Leer el caso) shows no focus state
+  /work/gotts-roadside/: Tab stop 1 (a.brand ) shows no focus state
+  /work/gotts-roadside/: Tab stop 2 (a Services) shows no focus state
+  /work/gotts-roadside/: Tab stop 3 (a Work) shows no focus state
+  /work/gotts-roadside/: Tab stop 4 (a Studio) shows no focus state
+  /work/gotts-roadside/: Tab stop 5 (a.lang ES) shows no focus state
+  /work/gotts-roadside/: Tab stop 8 (a.more Visit the live site) shows no focus state
+  /work/gotts-roadside/: Tab stop 9 (a.case-shot ) shows no focus state
+  /work/gotts-roadside/: Tab stop 10 (a gotts.com) shows no focus state
+  /work/gotts-roadside/: Tab stop 11 (a PreviousClyde’s) shows no focus state
+  /work/gotts-roadside/: Tab stop 12 (a.pager-all All the work) shows no focus state
+  /es/trabajos/gotts-roadside/: Tab stop 1 (a.brand ) shows no focus state
+  /es/trabajos/gotts-roadside/: Tab stop 2 (a Servicios) shows no focus state
+  /es/trabajos/gotts-roadside/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/trabajos/gotts-roadside/: Tab stop 4 (a Estudio) shows no focus state
+  /es/trabajos/gotts-roadside/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/trabajos/gotts-roadside/: Tab stop 8 (a.more Ver el sitio en vivo) shows no focus state
+  /es/trabajos/gotts-roadside/: Tab stop 9 (a.case-shot ) shows no focus state
+  /es/trabajos/gotts-roadside/: Tab stop 10 (a gotts.com) shows no focus state
+  /es/trabajos/gotts-roadside/: Tab stop 11 (a AnteriorClyde’s) shows no focus state
+  /es/trabajos/gotts-roadside/: Tab stop 12 (a.pager-all Todos los trabajos) shows no focus state
+  /work/sapphire-beach-club/: Tab stop 1 (a.brand ) shows no focus state
+  /work/sapphire-beach-club/: Tab stop 2 (a Services) shows no focus state
+  /work/sapphire-beach-club/: Tab stop 3 (a Work) shows no focus state
+  /work/sapphire-beach-club/: Tab stop 4 (a Studio) shows no focus state
+  /work/sapphire-beach-club/: Tab stop 5 (a.lang ES) shows no focus state
+  /work/sapphire-beach-club/: Tab stop 8 (a.more Visit the live site) shows no focus state
+  /work/sapphire-beach-club/: Tab stop 9 (a.case-shot ) shows no focus state
+  /work/sapphire-beach-club/: Tab stop 10 (a sapphirebeachclubvi.) shows no focus state
+  /work/sapphire-beach-club/: Tab stop 11 (a PreviousGott’s Roads) shows no focus state
+  /work/sapphire-beach-club/: Tab stop 12 (a.pager-all All the work) shows no focus state
+  /es/trabajos/sapphire-beach-club/: Tab stop 1 (a.brand ) shows no focus state
+  /es/trabajos/sapphire-beach-club/: Tab stop 2 (a Servicios) shows no focus state
+  /es/trabajos/sapphire-beach-club/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/trabajos/sapphire-beach-club/: Tab stop 4 (a Estudio) shows no focus state
+  /es/trabajos/sapphire-beach-club/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/trabajos/sapphire-beach-club/: Tab stop 8 (a.more Ver el sitio en vivo) shows no focus state
+  /es/trabajos/sapphire-beach-club/: Tab stop 9 (a.case-shot ) shows no focus state
+  /es/trabajos/sapphire-beach-club/: Tab stop 10 (a sapphirebeachclubvi.) shows no focus state
+  /es/trabajos/sapphire-beach-club/: Tab stop 11 (a AnteriorGott’s Roads) shows no focus state
+  /es/trabajos/sapphire-beach-club/: Tab stop 12 (a.pager-all Todos los trabajos) shows no focus state
+  /work/the-blvd/: Tab stop 1 (a.brand ) shows no focus state
+  /work/the-blvd/: Tab stop 2 (a Services) shows no focus state
+  /work/the-blvd/: Tab stop 3 (a Work) shows no focus state
+  /work/the-blvd/: Tab stop 4 (a Studio) shows no focus state
+  /work/the-blvd/: Tab stop 5 (a.lang ES) shows no focus state
+  /work/the-blvd/: Tab stop 8 (a.more Visit the live site) shows no focus state
+  /work/the-blvd/: Tab stop 9 (a.case-shot ) shows no focus state
+  /work/the-blvd/: Tab stop 10 (a theblvdrestaurant.co) shows no focus state
+  /work/the-blvd/: Tab stop 11 (a PreviousSapphire Bea) shows no focus state
+  /work/the-blvd/: Tab stop 12 (a.pager-all All the work) shows no focus state
+  /es/trabajos/the-blvd/: Tab stop 1 (a.brand ) shows no focus state
+  /es/trabajos/the-blvd/: Tab stop 2 (a Servicios) shows no focus state
+  /es/trabajos/the-blvd/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/trabajos/the-blvd/: Tab stop 4 (a Estudio) shows no focus state
+  /es/trabajos/the-blvd/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/trabajos/the-blvd/: Tab stop 8 (a.more Ver el sitio en vivo) shows no focus state
+  /es/trabajos/the-blvd/: Tab stop 9 (a.case-shot ) shows no focus state
+  /es/trabajos/the-blvd/: Tab stop 10 (a theblvdrestaurant.co) shows no focus state
+  /es/trabajos/the-blvd/: Tab stop 11 (a AnteriorSapphire Bea) shows no focus state
+  /es/trabajos/the-blvd/: Tab stop 12 (a.pager-all Todos los trabajos) shows no focus state
+  /work/coopers-cut/: Tab stop 1 (a.brand ) shows no focus state
+  /work/coopers-cut/: Tab stop 2 (a Services) shows no focus state
+  /work/coopers-cut/: Tab stop 3 (a Work) shows no focus state
+  /work/coopers-cut/: Tab stop 4 (a Studio) shows no focus state
+  /work/coopers-cut/: Tab stop 5 (a.lang ES) shows no focus state
+  /work/coopers-cut/: Tab stop 8 (a.more Visit the live site) shows no focus state
+  /work/coopers-cut/: Tab stop 9 (a.case-shot ) shows no focus state
+  /work/coopers-cut/: Tab stop 10 (a cooperscutlondon.com) shows no focus state
+  /work/coopers-cut/: Tab stop 11 (a PreviousTHE Blvd) shows no focus state
+  /work/coopers-cut/: Tab stop 12 (a.pager-all All the work) shows no focus state
+  /es/trabajos/coopers-cut/: Tab stop 1 (a.brand ) shows no focus state
+  /es/trabajos/coopers-cut/: Tab stop 2 (a Servicios) shows no focus state
+  /es/trabajos/coopers-cut/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/trabajos/coopers-cut/: Tab stop 4 (a Estudio) shows no focus state
+  /es/trabajos/coopers-cut/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/trabajos/coopers-cut/: Tab stop 8 (a.more Ver el sitio en vivo) shows no focus state
+  /es/trabajos/coopers-cut/: Tab stop 9 (a.case-shot ) shows no focus state
+  /es/trabajos/coopers-cut/: Tab stop 10 (a cooperscutlondon.com) shows no focus state
+  /es/trabajos/coopers-cut/: Tab stop 11 (a AnteriorTHE Blvd) shows no focus state
+  /es/trabajos/coopers-cut/: Tab stop 12 (a.pager-all Todos los trabajos) shows no focus state
+  /work/mm-by-morimoto/: Tab stop 1 (a.brand ) shows no focus state
+  /work/mm-by-morimoto/: Tab stop 2 (a Services) shows no focus state
+  /work/mm-by-morimoto/: Tab stop 3 (a Work) shows no focus state
+  /work/mm-by-morimoto/: Tab stop 4 (a Studio) shows no focus state
+  /work/mm-by-morimoto/: Tab stop 5 (a.lang ES) shows no focus state
+  /work/mm-by-morimoto/: Tab stop 8 (a.more Visit the live site) shows no focus state
+  /work/mm-by-morimoto/: Tab stop 9 (a.case-shot ) shows no focus state
+  /work/mm-by-morimoto/: Tab stop 10 (a mmbymorimoto.com) shows no focus state
+  /work/mm-by-morimoto/: Tab stop 11 (a PreviousCooper’s Cut) shows no focus state
+  /work/mm-by-morimoto/: Tab stop 12 (a.pager-all All the work) shows no focus state
+  /es/trabajos/mm-by-morimoto/: Tab stop 1 (a.brand ) shows no focus state
+  /es/trabajos/mm-by-morimoto/: Tab stop 2 (a Servicios) shows no focus state
+  /es/trabajos/mm-by-morimoto/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/trabajos/mm-by-morimoto/: Tab stop 4 (a Estudio) shows no focus state
+  /es/trabajos/mm-by-morimoto/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/trabajos/mm-by-morimoto/: Tab stop 8 (a.more Ver el sitio en vivo) shows no focus state
+  /es/trabajos/mm-by-morimoto/: Tab stop 9 (a.case-shot ) shows no focus state
+  /es/trabajos/mm-by-morimoto/: Tab stop 10 (a mmbymorimoto.com) shows no focus state
+  /es/trabajos/mm-by-morimoto/: Tab stop 11 (a AnteriorCooper’s Cut) shows no focus state
+  /es/trabajos/mm-by-morimoto/: Tab stop 12 (a.pager-all Todos los trabajos) shows no focus state
+  /work/mr-chow/: Tab stop 1 (a.brand ) shows no focus state
+  /work/mr-chow/: Tab stop 2 (a Services) shows no focus state
+  /work/mr-chow/: Tab stop 3 (a Work) shows no focus state
+  /work/mr-chow/: Tab stop 4 (a Studio) shows no focus state
+  /work/mr-chow/: Tab stop 5 (a.lang ES) shows no focus state
+  /work/mr-chow/: Tab stop 8 (a.more Visit the live site) shows no focus state
+  /work/mr-chow/: Tab stop 9 (a.case-shot ) shows no focus state
+  /work/mr-chow/: Tab stop 10 (a mrchow.com) shows no focus state
+  /work/mr-chow/: Tab stop 11 (a PreviousMM by Morimo) shows no focus state
+  /work/mr-chow/: Tab stop 12 (a.pager-all All the work) shows no focus state
+  /es/trabajos/mr-chow/: Tab stop 1 (a.brand ) shows no focus state
+  /es/trabajos/mr-chow/: Tab stop 2 (a Servicios) shows no focus state
+  /es/trabajos/mr-chow/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/trabajos/mr-chow/: Tab stop 4 (a Estudio) shows no focus state
+  /es/trabajos/mr-chow/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/trabajos/mr-chow/: Tab stop 8 (a.more Ver el sitio en vivo) shows no focus state
+  /es/trabajos/mr-chow/: Tab stop 9 (a.case-shot ) shows no focus state
+  /es/trabajos/mr-chow/: Tab stop 10 (a mrchow.com) shows no focus state
+  /es/trabajos/mr-chow/: Tab stop 11 (a AnteriorMM by Morimo) shows no focus state
+  /es/trabajos/mr-chow/: Tab stop 12 (a.pager-all Todos los trabajos) shows no focus state
+  /work/three-maries-jazz-club/: Tab stop 1 (a.brand ) shows no focus state
+  /work/three-maries-jazz-club/: Tab stop 2 (a Services) shows no focus state
+  /work/three-maries-jazz-club/: Tab stop 3 (a Work) shows no focus state
+  /work/three-maries-jazz-club/: Tab stop 4 (a Studio) shows no focus state
+  /work/three-maries-jazz-club/: Tab stop 5 (a.lang ES) shows no focus state
+  /work/three-maries-jazz-club/: Tab stop 8 (a.more Visit the live site) shows no focus state
+  /work/three-maries-jazz-club/: Tab stop 9 (a.case-shot ) shows no focus state
+  /work/three-maries-jazz-club/: Tab stop 10 (a threemariesjazzclub.) shows no focus state
+  /work/three-maries-jazz-club/: Tab stop 11 (a PreviousMr Chow) shows no focus state
+  /work/three-maries-jazz-club/: Tab stop 12 (a.pager-all All the work) shows no focus state
+  /es/trabajos/three-maries-jazz-club/: Tab stop 1 (a.brand ) shows no focus state
+  /es/trabajos/three-maries-jazz-club/: Tab stop 2 (a Servicios) shows no focus state
+  /es/trabajos/three-maries-jazz-club/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/trabajos/three-maries-jazz-club/: Tab stop 4 (a Estudio) shows no focus state
+  /es/trabajos/three-maries-jazz-club/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/trabajos/three-maries-jazz-club/: Tab stop 8 (a.more Ver el sitio en vivo) shows no focus state
+  /es/trabajos/three-maries-jazz-club/: Tab stop 9 (a.case-shot ) shows no focus state
+  /es/trabajos/three-maries-jazz-club/: Tab stop 10 (a threemariesjazzclub.) shows no focus state
+  /es/trabajos/three-maries-jazz-club/: Tab stop 11 (a AnteriorMr Chow) shows no focus state
+  /es/trabajos/three-maries-jazz-club/: Tab stop 12 (a.pager-all Todos los trabajos) shows no focus state
+  /work/gerber-group/: Tab stop 1 (a.brand ) shows no focus state
+  /work/gerber-group/: Tab stop 2 (a Services) shows no focus state
+  /work/gerber-group/: Tab stop 3 (a Work) shows no focus state
+  /work/gerber-group/: Tab stop 4 (a Studio) shows no focus state
+  /work/gerber-group/: Tab stop 5 (a.lang ES) shows no focus state
+  /work/gerber-group/: Tab stop 8 (a.more Visit the live site) shows no focus state
+  /work/gerber-group/: Tab stop 9 (a.case-shot ) shows no focus state
+  /work/gerber-group/: Tab stop 10 (a gerberbars.com) shows no focus state
+  /work/gerber-group/: Tab stop 11 (a PreviousThree Maries) shows no focus state
+  /work/gerber-group/: Tab stop 12 (a.pager-all All the work) shows no focus state
+  /es/trabajos/gerber-group/: Tab stop 1 (a.brand ) shows no focus state
+  /es/trabajos/gerber-group/: Tab stop 2 (a Servicios) shows no focus state
+  /es/trabajos/gerber-group/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/trabajos/gerber-group/: Tab stop 4 (a Estudio) shows no focus state
+  /es/trabajos/gerber-group/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/trabajos/gerber-group/: Tab stop 8 (a.more Ver el sitio en vivo) shows no focus state
+  /es/trabajos/gerber-group/: Tab stop 9 (a.case-shot ) shows no focus state
+  /es/trabajos/gerber-group/: Tab stop 10 (a gerberbars.com) shows no focus state
+  /es/trabajos/gerber-group/: Tab stop 11 (a AnteriorThree Maries) shows no focus state
+  /es/trabajos/gerber-group/: Tab stop 12 (a.pager-all Todos los trabajos) shows no focus state
+  /work/clydes/: Tab stop 1 (a.brand ) shows no focus state
+  /work/clydes/: Tab stop 2 (a Services) shows no focus state
+  /work/clydes/: Tab stop 3 (a Work) shows no focus state
+  /work/clydes/: Tab stop 4 (a Studio) shows no focus state
+  /work/clydes/: Tab stop 5 (a.lang ES) shows no focus state
+  /work/clydes/: Tab stop 8 (a.more Visit the live site) shows no focus state
+  /work/clydes/: Tab stop 9 (a.case-shot ) shows no focus state
+  /work/clydes/: Tab stop 10 (a clydes.com) shows no focus state
+  /work/clydes/: Tab stop 11 (a PreviousGerber Group) shows no focus state
+  /work/clydes/: Tab stop 12 (a.pager-all All the work) shows no focus state
+  /es/trabajos/clydes/: Tab stop 1 (a.brand ) shows no focus state
+  /es/trabajos/clydes/: Tab stop 2 (a Servicios) shows no focus state
+  /es/trabajos/clydes/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/trabajos/clydes/: Tab stop 4 (a Estudio) shows no focus state
+  /es/trabajos/clydes/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/trabajos/clydes/: Tab stop 8 (a.more Ver el sitio en vivo) shows no focus state
+  /es/trabajos/clydes/: Tab stop 9 (a.case-shot ) shows no focus state
+  /es/trabajos/clydes/: Tab stop 10 (a clydes.com) shows no focus state
+  /es/trabajos/clydes/: Tab stop 11 (a AnteriorGerber Group) shows no focus state
+  /es/trabajos/clydes/: Tab stop 12 (a.pager-all Todos los trabajos) shows no focus state
+  /services/: Tab stop 1 (a.brand ) shows no focus state
+  /services/: Tab stop 2 (a Services) shows no focus state
+  /services/: Tab stop 3 (a Work) shows no focus state
+  /services/: Tab stop 4 (a Studio) shows no focus state
+  /services/: Tab stop 5 (a.lang ES) shows no focus state
+  /services/: Tab stop 7 (a work) shows no focus state
+  /services/: Tab stop 8 (a how a project goes) shows no focus state
+  /services/: Tab stop 9 (a.lockup ) shows no focus state
+  /services/: Tab stop 11 (a Sites) shows no focus state
+  /services/: Tab stop 12 (a Stores) shows no focus state
+  /es/servicios/: Tab stop 1 (a.brand ) shows no focus state
+  /es/servicios/: Tab stop 2 (a Servicios) shows no focus state
+  /es/servicios/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/servicios/: Tab stop 4 (a Estudio) shows no focus state
+  /es/servicios/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/servicios/: Tab stop 7 (a trabajos) shows no focus state
+  /es/servicios/: Tab stop 8 (a cómo va un proyecto) shows no focus state
+  /es/servicios/: Tab stop 9 (a.lockup ) shows no focus state
+  /es/servicios/: Tab stop 11 (a Sitios) shows no focus state
+  /es/servicios/: Tab stop 12 (a Tiendas) shows no focus state
+  /studio/: Tab stop 1 (a.brand ) shows no focus state
+  /studio/: Tab stop 2 (a Services) shows no focus state
+  /studio/: Tab stop 3 (a Work) shows no focus state
+  /studio/: Tab stop 4 (a Studio) shows no focus state
+  /studio/: Tab stop 5 (a.lang ES) shows no focus state
+  /studio/: Tab stop 7 (a the services) shows no focus state
+  /studio/: Tab stop 8 (a the work) shows no focus state
+  /studio/: Tab stop 9 (a.lockup ) shows no focus state
+  /studio/: Tab stop 11 (a Sites) shows no focus state
+  /studio/: Tab stop 12 (a Stores) shows no focus state
+  /es/estudio/: Tab stop 1 (a.brand ) shows no focus state
+  /es/estudio/: Tab stop 2 (a Servicios) shows no focus state
+  /es/estudio/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/estudio/: Tab stop 4 (a Estudio) shows no focus state
+  /es/estudio/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/estudio/: Tab stop 7 (a los servicios) shows no focus state
+  /es/estudio/: Tab stop 8 (a los trabajos) shows no focus state
+  /es/estudio/: Tab stop 9 (a.lockup ) shows no focus state
+  /es/estudio/: Tab stop 11 (a Sitios) shows no focus state
+  /es/estudio/: Tab stop 12 (a Tiendas) shows no focus state
+  /how-we-work/: Tab stop 1 (a.brand ) shows no focus state
+  /how-we-work/: Tab stop 2 (a Services) shows no focus state
+  /how-we-work/: Tab stop 3 (a Work) shows no focus state
+  /how-we-work/: Tab stop 4 (a Studio) shows no focus state
+  /how-we-work/: Tab stop 5 (a.lang ES) shows no focus state
+  /how-we-work/: Tab stop 8 (a.lockup ) shows no focus state
+  /how-we-work/: Tab stop 10 (a Sites) shows no focus state
+  /how-we-work/: Tab stop 11 (a Stores) shows no focus state
+  /how-we-work/: Tab stop 12 (a Apps) shows no focus state
+  /es/como-trabajamos/: Tab stop 1 (a.brand ) shows no focus state
+  /es/como-trabajamos/: Tab stop 2 (a Servicios) shows no focus state
+  /es/como-trabajamos/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/como-trabajamos/: Tab stop 4 (a Estudio) shows no focus state
+  /es/como-trabajamos/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/como-trabajamos/: Tab stop 8 (a.lockup ) shows no focus state
+  /es/como-trabajamos/: Tab stop 10 (a Sitios) shows no focus state
+  /es/como-trabajamos/: Tab stop 11 (a Tiendas) shows no focus state
+  /es/como-trabajamos/: Tab stop 12 (a Apps) shows no focus state
+  /contact/: Tab stop 1 (a.brand ) shows no focus state
+  /contact/: Tab stop 2 (a Services) shows no focus state
+  /contact/: Tab stop 3 (a Work) shows no focus state
+  /contact/: Tab stop 4 (a Studio) shows no focus state
+  /contact/: Tab stop 5 (a.lang ES) shows no focus state
+  /contact/: Tab stop 11 (a privacy policy) shows no focus state
+  /contact/: Tab stop 12 (a.lockup ) shows no focus state
+  /es/contacto/: Tab stop 1 (a.brand ) shows no focus state
+  /es/contacto/: Tab stop 2 (a Servicios) shows no focus state
+  /es/contacto/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/contacto/: Tab stop 4 (a Estudio) shows no focus state
+  /es/contacto/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/contacto/: Tab stop 11 (a política de privacid) shows no focus state
+  /es/contacto/: Tab stop 12 (a.lockup ) shows no focus state
+  /privacy/: Tab stop 1 (a.brand ) shows no focus state
+  /privacy/: Tab stop 2 (a Services) shows no focus state
+  /privacy/: Tab stop 3 (a Work) shows no focus state
+  /privacy/: Tab stop 4 (a Studio) shows no focus state
+  /privacy/: Tab stop 5 (a.lang ES) shows no focus state
+  /privacy/: Tab stop 7 (a contact form) shows no focus state
+  /privacy/: Tab stop 8 (a contact form) shows no focus state
+  /privacy/: Tab stop 9 (a.lockup ) shows no focus state
+  /privacy/: Tab stop 11 (a Sites) shows no focus state
+  /privacy/: Tab stop 12 (a Stores) shows no focus state
+  /es/privacidad/: Tab stop 1 (a.brand ) shows no focus state
+  /es/privacidad/: Tab stop 2 (a Servicios) shows no focus state
+  /es/privacidad/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/privacidad/: Tab stop 4 (a Estudio) shows no focus state
+  /es/privacidad/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/privacidad/: Tab stop 7 (a formulario de contac) shows no focus state
+  /es/privacidad/: Tab stop 8 (a formulario de contac) shows no focus state
+  /es/privacidad/: Tab stop 9 (a.lockup ) shows no focus state
+  /es/privacidad/: Tab stop 11 (a Sitios) shows no focus state
+  /es/privacidad/: Tab stop 12 (a Tiendas) shows no focus state
+  /terms/: Tab stop 1 (a.brand ) shows no focus state
+  /terms/: Tab stop 2 (a Services) shows no focus state
+  /terms/: Tab stop 3 (a Work) shows no focus state
+  /terms/: Tab stop 4 (a Studio) shows no focus state
+  /terms/: Tab stop 5 (a.lang ES) shows no focus state
+  /terms/: Tab stop 7 (a contact form) shows no focus state
+  /terms/: Tab stop 8 (a.lockup ) shows no focus state
+  /terms/: Tab stop 10 (a Sites) shows no focus state
+  /terms/: Tab stop 11 (a Stores) shows no focus state
+  /terms/: Tab stop 12 (a Apps) shows no focus state
+  /es/terminos/: Tab stop 1 (a.brand ) shows no focus state
+  /es/terminos/: Tab stop 2 (a Servicios) shows no focus state
+  /es/terminos/: Tab stop 3 (a Trabajos) shows no focus state
+  /es/terminos/: Tab stop 4 (a Estudio) shows no focus state
+  /es/terminos/: Tab stop 5 (a.lang EN) shows no focus state
+  /es/terminos/: Tab stop 7 (a formulario de contac) shows no focus state
+  /es/terminos/: Tab stop 8 (a.lockup ) shows no focus state
+  /es/terminos/: Tab stop 10 (a Sitios) shows no focus state
+  /es/terminos/: Tab stop 11 (a Tiendas) shows no focus state
+  /es/terminos/: Tab stop 12 (a Apps) shows no focus state
+exit 1

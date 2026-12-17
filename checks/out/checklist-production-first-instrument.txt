@@ -1,0 +1,8 @@
+checklist: https://superstyling.dev, 34 pages, 6 finding(s)
+  /contact/: Tab stop 7 (input ) shows no focus state
+  /contact/: Tab stop 8 (input ) shows no focus state
+  /contact/: Tab stop 9 (textarea ) shows no focus state
+  /es/contacto/: Tab stop 7 (input ) shows no focus state
+  /es/contacto/: Tab stop 8 (input ) shows no focus state
+  /es/contacto/: Tab stop 9 (textarea ) shows no focus state
+exit 1
