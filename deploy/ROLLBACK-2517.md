@@ -92,4 +92,7 @@ address», 17/12 06:04Z), the destination is checked equal in step 1, and the se
 - 07:00:30Z: deployed as **`47760be8-0e8c-46f2-ab43-40f10426255c`**, `superstyling.dev` and `www.superstyling.dev` (custom domains).
 - Steps 1 to 6 green: version at 100 %, destination equal (exit 0; `--plant` exit 1), `CONTACT_OPEN` "yes"; parity 45/45 on both
   hosts; indexing GREEN on both; api exit 0; overlap 0 at six widths; Lighthouse 100 and 100 (`checks/out/*-after.txt`).
-- Step 7 and step 8 below this line when read.
+- Step 7 green: `/work/clydes/` HIT until 08:00:41Z, STALE at 08:01:41Z, HIT at 08:02:42Z
+  (`checks/out/regeneration-production.txt`); parity `--from` the saved file after it: GREEN 45/45, exit 0; the same file with one
+  word planted on `/work/clydes/`: RED 1 of 45, exit 1.
+- Step 8 is Luis's (one real enquiry), not done by C2517.
