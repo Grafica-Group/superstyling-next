@@ -130,6 +130,16 @@ and the overlap and Playwright checks hold the layout and the behaviour. In the 
   (`checks/out/revalidate-local-workerd.txt`), and time-based revalidation on the deployed preview (`checks/out/isr-preview.txt`).
 - Lighthouse reports one advisory audit, `heading-order` (the services list goes from `h2` to `h3`), inherited and not part of
   WCAG AA; changing heading levels would change the design.
+- **Delivery of an enquiry is proven up to the platform, not to an inbox.** On local workerd the send writes the message
+  (`checks/out/send-path-local.txt`); on the staging Worker the binding is reached and Cloudflare refuses an unverified destination
+  («destination address is not a verified address»), which proves the code path on the runtime. A send to the real destination is a
+  real message and is left to the site's owner (step 6 of `deploy/ROLLBACK-2517.md`).
+- **The 3-per-60 s rate limit is enforced by the platform binding**, which tolerates short bursts: 429 on the 4th post under Miniflare
+  and in Vitest, none over 8 posts on staging, and none over 6 posts with the static site's own code on the same staging Worker. The
+  leniency is inherited, not introduced.
+- **Staging shares production's database and tag cache** (`superstyling-cases`, bound as `DB` and `NEXT_TAG_CACHE_D1`); a
+  revalidation from staging marks the tag for production too. Staging writes nothing there by itself, and the page cache is
+  separate (R2 prefixes `staging` and `production`).
 - The memory queue regenerates a stale page in the isolate that served it; a site with heavy traffic would use the Durable Object
   queue, at the cost of a migration.
 

@@ -1,0 +1,9 @@
+# C2517 ISR on the deployed preview: clydes/en row changed 05:27:20Z (probe appended); page cached about 05:25Z; revalidate 3600 s
+2026-12-17T06:26:05.298Z /work/clydes/ 200 x-nextjs-cache=HIT probe absent; expected new: NOT AS EXPECTED
+  exit 1
+2026-12-17T06:27:05.718Z /work/clydes/ 200 x-nextjs-cache=STALE probe absent; expected new: NOT AS EXPECTED
+  exit 1
+2026-12-17T06:28:06.596Z /work/clydes/ 200 x-nextjs-cache=HIT probe PRESENT; expected new: ok
+  exit 0
+2026-12-17T06:28:07.095Z /work/clydes/ 200 x-nextjs-cache=HIT probe PRESENT; expected new: ok
+  exit 0
