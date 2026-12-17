@@ -1,0 +1,12 @@
+What the MIT licence in LICENSE does not cover
+
+1. The Superstyling Developers name and logos (public/img/lockup-*.png, the icons public/*.png): brand marks of
+   Grafica Consulting Group, S. de R.L. de C.V. They are not licensed for reuse.
+
+2. The nine recreations under public/work/<slug>/site/ (Gott's Roadside, Sapphire Beach Club, THE Blvd, Cooper's Cut,
+   MM by Morimoto, Mr Chow, Three Maries Jazz Club, Gerber Group, Clyde's). They are static copies of restaurant and club home
+   pages as the Internet Archive kept them, shown as portfolio pieces. The names, logos, photographs and texts in them belong to
+   their owners and are not licensed by this repository. The page /terms/ of superstyling.dev says the same.
+
+3. The fonts, each under the licence file beside it: public/fonts/OFL-*.txt (SIL Open Font License 1.1) and, in each recreation,
+   public/work/<slug>/site/fonts/ (OFL-*.txt, and LICENSE-Font-Awesome.txt).

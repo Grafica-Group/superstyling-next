@@ -1,0 +1,125 @@
+# superstyling-next
+
+**superstyling.dev, the site of the web development studio Superstyling Developers, rebuilt on Next.js App Router and served by
+OpenNext on Cloudflare Workers.** It is a like-for-like port of a live, indexed, two-language site: the same 45 addresses, the same
+words, the same design, measured address by address against the static site it replaced.
+
+| | |
+|---|---|
+| Framework | Next.js 16.5 App Router, React 19 Server Components, TypeScript strict |
+| Runtime | Cloudflare Workers through OpenNext (`@opennextjs/cloudflare` 1.21) |
+| Data | Cloudflare D1: the nine case studies, in English and Spanish |
+| Cache | ISR on the Workers runtime: pages and data in R2, tag revalidations in D1, one hour, or on demand by tag through a signed route |
+| API | `/api/contact` as a Route Handler: the `send_email` binding, a rate limit binding (3 per 60 s per visitor), a same-Origin test |
+| Languages | English at `/`, Spanish at `/es/` with its own paths (`/work/` and `/es/trabajos/`), hreflang on every page |
+| Checks | parity over 45 addresses, Vitest, Playwright, axe WCAG 2.2 AA, Lighthouse, a layout overlap check at six widths |
+
+## How a request is answered
+
+```
+request ─► Cloudflare static assets ── a file in public/ (CSS, fonts, pictures, the nine recreations) ─► answered, with public/_headers
+              │ no file
+              ▼
+           cf-worker.mjs ─► worker/edge.mjs route()
+              │  a page address without its slash ─► 307 to it (as the static site answered)
+              │  /api/<anything but contact or revalidate> ─► the 404 page
+              ▼
+           OpenNext ─► Next.js App Router
+              │  14 interior pages and 2 homes: static, rendered at build
+              │  /work/<slug>/ and /es/trabajos/<slug>/: Server Components reading D1 through unstable_cache
+              │      (tags `cases` and `case:<slug>`, revalidate 3600), cached in R2, tag times in D1
+              │  /api/contact, /api/revalidate: Route Handlers
+              ▼
+           worker/edge.mjs finish()
+              │  HTML: Next's browser runtime removed (see below), the static site's headers and CSP applied
+              │  a 404: the prerendered 404 page of the address's language
+              │  a workers.dev host: X-Robots-Tag noindex
+              ▼
+           response
+```
+
+### Decisions worth reading
+
+- **No React in the browser.** No page uses a client component (`tests/unit/content.test.ts` fails if one appears). The site's
+  behaviour is two small scripts it always had (`public/js/site.js`, `field.js`), which change the DOM after load. Letting React
+  hydrate that markup would race those scripts and need `'unsafe-inline'` in the CSP. So the Worker removes Next's inline RSC
+  scripts and `/_next/` scripts from HTML responses: the browser gets server-rendered HTML, the two scripts, and the static site's
+  strict `script-src 'self'` policy. Lighthouse mobile performance stays at 100.
+- **Root layouts per language and kind of page** (`app/(en-home)`, `app/(en)`, `app/(es-home)`, `app/(es)`), so `<html lang>` is
+  right from the server and the Spanish paths are real routes, not a rewrite.
+- **The 404 page.** Next 16 renders a dynamic `notFound()` only in the browser (measured with `next start` as well as on workerd),
+  and this site sends no runtime to the browser. The two 404 pages are prerendered routes (`/lost/`, `/es/lost/`), and the Worker
+  serves the one in the address's language with status 404.
+- **The contact form's email.** `cloudflare:email` cannot be loaded from inside the Next server bundle on workerd (measured:
+  «Dynamic require of "cloudflare:email" is not supported»). `cf-worker.mjs` imports `EmailMessage`, which wrangler resolves, and
+  hands the class to the Route Handler under a named symbol (`lib/email-message.ts`).
+- **No Durable Object.** The cache uses R2, the D1 tag cache and the memory queue, so the Worker carries no migration and
+  `wrangler rollback` to the static version stays possible. That was rehearsed on a staging Worker in both directions
+  (`deploy/ROLLBACK-2517.md`).
+- **Addresses answer as before.** A missing final slash is a 307 (Next would answer 308), `x.html` and `x/index.html` are a 307 to
+  the page, and only the two exact API paths exist under `/api/`.
+
+## The content
+
+- `lib/content/i18n.ts` and `lib/content/pages.ts` are the static site's own content modules, typed. Interior bodies stay the HTML
+  they were written as; `lib/sections.ts` splits them into real `<section>` elements, so the DOM has no wrapper the static site did
+  not have (a unit test holds every body to a byte-identical round trip).
+- The case studies are rows in D1 (`migrations/0001_case_studies.sql`). `scripts/seed.ts` writes `seed/case_studies.sql` from the
+  content modules; after that, D1 is what the pages read.
+- `scripts/versions.mjs` gives every stylesheet and script a `?v=` from its content hash, the same values the static site used.
+
+## Run it
+
+```sh
+npm ci
+node scripts/versions.mjs && node scripts/seed.ts
+npx wrangler d1 execute superstyling-cases-preview --env preview --local --file migrations/0001_case_studies.sql
+npx wrangler d1 execute superstyling-cases-preview --env preview --local --file seed/case_studies.sql
+npx opennextjs-cloudflare build
+npx opennextjs-cloudflare populateCache local --env preview
+npx wrangler dev --env preview --local --port 8787        # http://localhost:8787
+```
+
+`/api/revalidate` needs `REVALIDATE_SECRET`: locally in `.dev.vars.preview` (ignored by git), deployed as a Worker secret. Its
+caller signs the raw body `{"tags":[…],"sent":<ms>}` with HMAC-SHA256 and sends the hex digest in `X-Signature`; a body more than
+five minutes old or new is refused, and so is any tag the site does not issue.
+
+## Checks
+
+Every check exits 0 when it holds and 1 when it does not, and each has a red that was provoked on purpose and read as exit 1.
+Their output is in `checks/out/`.
+
+| Check | What it proves | Its red |
+|---|---|---|
+| `node checks/parity.mjs <origin>` | the 45 addresses (from production's sitemap, the recreations its case pages link, two 404s) answer with the same status, `lang`, title, canonical, hreflang set and visible text | one word changed in the content and rebuilt: exit 1 on that page only |
+| `npx vitest run` | `/api/contact`'s every answer with its bindings stubbed (429 included, no send), the revalidation gate, the content, the edge rules | the 429 answer changed to 428: exit 1 on that test |
+| `npx playwright test` | every page at desktop and phone size: status, `lang`, only the two site scripts, no console error, axe WCAG 2.2 AA; the menu, the rolling headline, the language link, the form (always intercepted) | the same suite on the static site's markup: exit 1, two accessibility defects it had |
+| `node checks/api.mjs <origin>` | 405, 403, 400, 400 and 404 from the deployed API, each refused before any send | `--plant`: exit 1 |
+| `node checks/isr.mjs <origin> <path> <probe> old\|new` | a changed D1 row is not served until the page is revalidated, then is | the `new` read right after the change: exit 1 |
+| `node checks/lighthouse.mjs <origin>` | Lighthouse mobile performance at or above 95 on `/` and `/es/` | a 3,000 ms, 40 kbps network: 55, exit 1 |
+| `BASE=<origin> node checks/overlap.mjs` | no heading overlaps text or a shape, none leaves its box, on 36 pages at 1920 to 375 px | `BREAK=1`: exit 1, both kinds found |
+
+## What differs from the static site
+
+Two accessible names, both inherited defects that axe reports as WCAG failures on the static site, with no visible change:
+the language link is named «ES, Español» (it was «Español», while it shows «ES»), and the picture link of each card on Work is named
+like the home's cards (it had no name). Parity does not read accessible names, and reads green.
+
+## Deploy and the way back
+
+`deploy/ROLLBACK-2517.md`: the production deploy, the version to roll back to, the staging rehearsal and the reads after.
+
+## Known limits
+
+- **On-demand revalidation on a deployed Worker is not yet exercised.** Its key is a secret, and setting a secret is reserved to
+  the site's owner; until it is set the route answers 503. The gate is covered by unit tests; the time-based revalidation on the
+  Workers runtime is exercised on the preview (`checks/out/isr-preview.txt`).
+- Lighthouse reports one advisory audit, `heading-order` (the services list goes from `h2` to `h3`), inherited and not part of
+  WCAG AA; changing heading levels would change the design.
+- The memory queue regenerates a stale page in the isolate that served it; a site with heavy traffic would use the Durable Object
+  queue, at the cost of a migration.
+
+## Licence
+
+The code is under the MIT licence (`LICENSE`). The Superstyling name and logos, the nine recreations under `public/work/*/site/` and
+the fonts are not: see `NOTICE`.
