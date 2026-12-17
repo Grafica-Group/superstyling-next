@@ -1,0 +1,5 @@
+ok   GET /api/contact: 405 (expected 405) {"ok":false,"error":"POST only"}
+ok   POST another Origin: 403 (expected 403) {"ok":false,"error":"other origin"}
+ok   POST not JSON: 400 (expected 400) {"ok":false,"error":"not JSON"}
+ok   POST bad address: 400 (expected 400) {"ok":false,"error":"invalid email"}
+ok   GET /api/x: 404 (expected 404) 

@@ -56,8 +56,8 @@ request ─► Cloudflare static assets ── a file in public/ (CSS, fonts, pi
 - **No Durable Object.** The cache uses R2, the D1 tag cache and the memory queue, so the Worker carries no migration and
   `wrangler rollback` to the static version stays possible. That was rehearsed on a staging Worker in both directions
   (`deploy/ROLLBACK-2517.md`).
-- **Addresses answer as before.** A missing final slash is a 307 (Next would answer 308), `x.html` and `x/index.html` are a 307 to
-  the page, and only the two exact API paths exist under `/api/`.
+- **Addresses answer as before, by status.** A missing final slash is a 307 (Next would answer 308), `x.html` and `x/index.html`
+  reach the page by 307 (`x.html` in two hops, see «What differs»), and only the two exact API paths exist under `/api/`.
 
 ## The content
 
@@ -114,8 +114,16 @@ and the overlap and Playwright checks hold the layout and the behaviour. In the 
   preloads, and the response headers `Vary: rsc, …` and `x-nextjs-cache` / `x-nextjs-prerender` / `x-nextjs-stale-time` on pages.
   None changes what is shown or indexed; `x-nextjs-cache` is how the ISR checks and the rollback read tell the builds apart.
 - **Removed, to match:** the `twitter:title` and `twitter:description` tags Next derives from Open Graph (the static site had
-  `twitter:card` only), and Next's own scripts (see «No React in the browser»). Redirects and the sitemap carry the static site's
-  header set, as every answer of the static site did.
+  `twitter:card` only), and Next's own scripts (see «No React in the browser»). Redirects, the sitemap and the 404 pages carry the static site's
+  header set.
+- **Measured differences left as they are, none visible or indexed** (C2517's critic, confirmed on production after the deploy):
+  each font preload is written twice (6 preload tags on `/`, 2 before), and the 404 pages carry preloads too; pages answer
+  `text/html; charset=utf-8` (was `text/html`); `/contact.html` reaches `/contact/` in two 307s (`/contact`, then `/contact/`; was
+  one); a missing address without its slash answers 307 then 404 (was 404); `/sitemap.xml/` answers 200 (was 404).
+- **A follow-up, not fixed in C2517:** a 404 under `/api/` (`/api/x`) answers without the header set (no CSP, no HSTS) and with
+  Next's `cache-control: s-maxage=31536000`, because `worker/edge.mjs`'s `finish()` leaves every `/api/` answer to Next. The page
+  carries no script of its own and Worker answers on a custom domain are not stored by Cloudflare's cache, so the cost is the missing
+  headers on one error page; fixing it means a rebuild and the full set of reads again.
 - **The contact binding** no longer names its destination in the config (the repository is meant to be public); the destination is
   a var passed at deploy and read back from the version. The sender restriction is unchanged.
 

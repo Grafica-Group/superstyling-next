@@ -74,9 +74,10 @@ Each step is a stop: a red rolls back (the command above) before anything else i
 5. `BASE=https://superstyling.dev node checks/overlap.mjs`: 0 findings at six widths, 375 among them (the phone read).
 6. `node checks/lighthouse.mjs https://superstyling.dev`: performance at or above 95 on / and /es/. A score under 95 is run once
    more before it counts as a red: it is read on a live network.
-7. **About 65 minutes after the deploy**, when the case pages built at deploy go stale and are rendered again from production's D1
-   on the Worker: `curl -sI https://superstyling.dev/work/clydes/` twice (STALE, then HIT) and parity `--from` the saved file again:
-   GREEN 45/45. This is the first read of a page regenerated from production's rows.
+7. **About 65 minutes after step 2.** Case pages are not built at deploy (`generateStaticParams` returns none): step 2's parity is
+   their first render, from production's D1, on the Worker. An hour later they go stale and are regenerated in the background, the
+   one path no earlier read crossed: `curl -sI https://superstyling.dev/work/clydes/` until STALE then HIT, and parity `--from` the
+   saved file again: GREEN 45/45.
 8. **Luis's, reserved: one real enquiry.** Send one message from the live form at https://superstyling.dev/contact/ and read it
    arrived in the inbox. Not arrived within a few minutes: the rollback command above. Until this is done the form is open on send
    code that no read has followed to an inbox.
@@ -84,3 +85,11 @@ Each step is a stop: a red rolls back (the command above) before anything else i
 Why step 8 is needed: no read in steps 1 to 7 can prove that an enquiry is delivered. The send path was run on a deployed Worker
 without a send (staging, the gate open, an unverified destination: Cloudflare refused it, «destination address is not a verified
 address», 17/12 06:04Z), the destination is checked equal in step 1, and the sender is the static site's.
+
+## Done (17/12/2026)
+
+- 06:59:22Z: `349e5a0a` read at 100 % again; the four before-reads saved (`checks/out/*-before.*`).
+- 07:00:30Z: deployed as **`47760be8-0e8c-46f2-ab43-40f10426255c`**, `superstyling.dev` and `www.superstyling.dev` (custom domains).
+- Steps 1 to 6 green: version at 100 %, destination equal (exit 0; `--plant` exit 1), `CONTACT_OPEN` "yes"; parity 45/45 on both
+  hosts; indexing GREEN on both; api exit 0; overlap 0 at six widths; Lighthouse 100 and 100 (`checks/out/*-after.txt`).
+- Step 7 and step 8 below this line when read.
