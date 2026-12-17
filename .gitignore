@@ -14,4 +14,3 @@ next-env.d.ts
 .env.*
 *.local
 *.log
-/checks/out/
