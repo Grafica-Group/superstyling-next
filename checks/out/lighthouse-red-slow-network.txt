@@ -1,0 +1,2 @@
+LOW  https://superstyling-next.luis-gallego.workers.dev/ performance 55 (LCP 36.1 s, TBT 0 ms, CLS 0) with --throttling.rttMs=3000 --throttling.throughputKbps=40
+LOW  https://superstyling-next.luis-gallego.workers.dev/es/ performance 55 (LCP 37.6 s, TBT 0 ms, CLS 0) with --throttling.rttMs=3000 --throttling.throughputKbps=40

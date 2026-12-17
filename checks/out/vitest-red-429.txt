@@ -1,0 +1,40 @@
+
+ RUN  v5.1.2 /Users/luisgallego/proyectos/superstyling-next
+
+ ❯ tests/unit/contact.test.ts (11 tests | 1 failed) 23ms
+   ❯ /api/contact (10)
+     × 429 past the rate limit, keyed on the visitor address, and nothing sent 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/contact.test.ts > /api/contact > 429 past the rate limit, keyed on the visitor address, and nothing sent
+AssertionError: expected { status: 428, …(1) } to deeply equal { status: 429, …(1) }
+
+- Expected
++ Received
+
+  {
+    "json": {
+      "error": "too many sends, try again in a minute",
+      "ok": false,
+    },
+-   "status": 429,
++   "status": 428,
+  }
+
+ ❯ tests/unit/contact.test.ts:55:66
+     53|   it('429 past the rate limit, keyed on the visitor address, and nothi…
+     54|     const { e, send, limit } = env({}, false);
+     55|     expect(await body(await handleContact(post(good), e, make))).toEqu…
+       |                                                                  ^
+     56|     expect(limit).toHaveBeenCalledWith({ key: '203.0.113.9' });
+     57|     expect(send).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 26 passed (27)
+   Start at  23:19:47
+   Duration  192ms (tests 34%, import 32%, transform 29%, worker 5%)
+

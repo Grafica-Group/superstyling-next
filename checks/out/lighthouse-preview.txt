@@ -1,0 +1,2 @@
+ok   https://superstyling-next.luis-gallego.workers.dev/ performance 100 (LCP 1.5 s, TBT 0 ms, CLS 0)
+ok   https://superstyling-next.luis-gallego.workers.dev/es/ performance 100 (LCP 1.5 s, TBT 0 ms, CLS 0)

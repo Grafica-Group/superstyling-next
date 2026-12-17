@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /Users/luisgallego/proyectos/superstyling-next
+
+
+ Test Files  4 passed (4)
+      Tests  27 passed (27)
+   Start at  23:19:48
+   Duration  179ms (import 40%, tests 40%, transform 14%, worker 6%)
+

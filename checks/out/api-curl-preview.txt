@@ -1,0 +1,14 @@
+--- 405 GET
+{"ok":false,"error":"POST only"} => 405
+--- 403 other Origin
+{"ok":false,"error":"other origin"} => 403
+--- 400 not JSON
+{"ok":false,"error":"not JSON"} => 400
+--- 400 invalid email
+{"ok":false,"error":"invalid email"} => 400
+--- revalidate unsigned
+{"ok":false,"error":"not configured"} => 503
+--- headers /
+content-security-policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests
+x-robots-tag: noindex, nofollow
+x-nextjs-cache: HIT
