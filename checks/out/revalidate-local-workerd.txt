@@ -1,0 +1,14 @@
+2026-12-17T05:42:25.520Z /work/clydes/ 200 x-nextjs-cache=HIT probe absent; expected old: ok
+1 cached, before the change: exit 0
+2 local row changed: exit 0
+2026-12-17T05:42:26.793Z /work/clydes/ 200 x-nextjs-cache=HIT probe absent; expected old: ok
+3 read after the change, cache expected: exit 0
+2026-12-17T05:42:26.939Z unsigned case:clydes: 401 {"ok":false,"error":"bad signature"}
+4 unsigned call: exit 1 (red expected 1)
+2026-12-17T05:42:27.070Z signed case:clydes: 200 {"ok":true,"revalidated":["case:clydes"]}
+5 signed call: exit 0
+2026-12-17T05:42:27.219Z /work/clydes/ 200 x-nextjs-cache=MISS probe PRESENT; expected new: ok
+6a read after revalidation: exit 0
+2026-12-17T05:42:29.370Z /work/clydes/ 200 x-nextjs-cache=HIT probe PRESENT; expected new: ok
+6b second read: exit 0
+7 local row restored by the seed: exit 0
