@@ -30,14 +30,18 @@ So a rollback across the change of bindings (B adds D1, R2 and a service binding
 ## The deploy
 
 ```sh
+npx wrangler deployments status --name superstyling-site                    # still 349e5a0a at 100 %, or stop
 node checks/parity.mjs --save checks/out/parity-production-before.json     # the static site's 45 reads, just before
+node checks/parity.mjs --save checks/out/parity-www-before.json https://www.superstyling.dev
 node checks/indexing.mjs --save checks/out/indexing-production-before.json  # its robots.txt and sitemap
+node checks/indexing.mjs --save checks/out/indexing-www-before.json https://www.superstyling.dev
 npx opennextjs-cloudflare build
-npx opennextjs-cloudflare deploy -- --var CONTACT_TO_ADDR:<the verified destination, as in superstyling's wrangler.jsonc>
+npx opennextjs-cloudflare deploy -- --var "CONTACT_TO_ADDR:$(node checks/destination.mjs --source)"
 ```
 
-No `--env`: the top level of `wrangler.jsonc` is production. `CONTACT_TO_ADDR` must be passed on every production deploy; without
-it the form answers 503 (`lib/contact.ts`). It is read back with `wrangler versions view <id> --name superstyling-site`.
+No `--env`: the top level of `wrangler.jsonc` is production. The destination is read from the restore point's own version by
+`checks/destination.mjs` and passed by command substitution: it is typed by no one and written in no file. Without it the form
+answers 503 (`lib/contact.ts`).
 
 ## The way back
 
@@ -57,17 +61,26 @@ What the rollback leaves in place, harmless and unused by the static version: th
 ## The audience read after the deploy
 
 Each step is a stop: a red rolls back (the command above) before anything else is done.
-1. `wrangler deployments status --name superstyling-site`: the new version at 100 %; `wrangler versions view <id> --name
-   superstyling-site`: `CONTACT_OPEN` "yes" and `CONTACT_TO_ADDR` set. Without the var the form answers 503.
-2. `node checks/parity.mjs --from checks/out/parity-production-before.json https://superstyling.dev`: GREEN 45/45; and the same
-   with `https://www.superstyling.dev` as the target.
-3. `node checks/indexing.mjs https://superstyling.dev checks/out/indexing-production-before.json` and the same for www: GREEN
-   (no X-Robots-Tag on pages, the recreations noindex, robots.txt and the 34 sitemap addresses unchanged). Its red is any
-   workers.dev address.
+1. `wrangler deployments status --name superstyling-site`: the new version at 100 %. `node checks/destination.mjs <new id>`: exit 0,
+   the new version's `CONTACT_TO_ADDR` equal to the restore point's `CONTACT_TO` (its red: `--plant`, exit 1). `wrangler versions
+   view <new id> --name superstyling-site`: `CONTACT_OPEN` "yes".
+2. `node checks/parity.mjs --from checks/out/parity-production-before.json https://superstyling.dev`: GREEN 45/45; and
+   `--from checks/out/parity-www-before.json https://www.superstyling.dev`: GREEN 45/45.
+3. `node checks/indexing.mjs https://superstyling.dev checks/out/indexing-production-before.json` and the www pair: GREEN (no
+   X-Robots-Tag on pages, the recreations noindex, robots.txt and the 34 sitemap addresses unchanged). Its red is any workers.dev
+   address. robots.txt is longer than the repository's file because the zone prepends Cloudflare's managed block; the check compares
+   against the static site's own answer, so that block is in both.
 4. `node checks/api.mjs https://superstyling.dev`: exit 0 (every request refused before a send).
 5. `BASE=https://superstyling.dev node checks/overlap.mjs`: 0 findings at six widths, 375 among them (the phone read).
-6. `node checks/lighthouse.mjs https://superstyling.dev`: performance at or above 95 on / and /es/.
+6. `node checks/lighthouse.mjs https://superstyling.dev`: performance at or above 95 on / and /es/. A score under 95 is run once
+   more before it counts as a red: it is read on a live network.
+7. **About 65 minutes after the deploy**, when the case pages built at deploy go stale and are rendered again from production's D1
+   on the Worker: `curl -sI https://superstyling.dev/work/clydes/` twice (STALE, then HIT) and parity `--from` the saved file again:
+   GREEN 45/45. This is the first read of a page regenerated from production's rows.
+8. **Luis's, reserved: one real enquiry.** Send one message from the live form at https://superstyling.dev/contact/ and read it
+   arrived in the inbox. Not arrived within a few minutes: the rollback command above. Until this is done the form is open on send
+   code that no read has followed to an inbox.
 
-What no read here can prove: that an enquiry is delivered. A real send is reserved to Luis. The send path was run on a deployed
-Worker without a send (staging, the gate open, an unverified destination: Cloudflare refused it, «destination address is not a
-verified address», 17/12 06:04Z), and the destination and sender are the ones the static site used.
+Why step 8 is needed: no read in steps 1 to 7 can prove that an enquiry is delivered. The send path was run on a deployed Worker
+without a send (staging, the gate open, an unverified destination: Cloudflare refused it, «destination address is not a verified
+address», 17/12 06:04Z), the destination is checked equal in step 1, and the sender is the static site's.

@@ -1,0 +1,89 @@
+
+Running 84 tests using 4 workers
+
+[1/84] [desktop] › tests/e2e/behaviour.spec.ts:29:1 › the form refuses empty fields in the page, then posts JSON and thanks the visitor
+[2/84] [desktop] › tests/e2e/behaviour.spec.ts:4:1 › the phone menu opens and closes, by button and by Escape
+[3/84] [desktop] › tests/e2e/behaviour.spec.ts:16:1 › the headline rolls through its words
+[4/84] [desktop] › tests/e2e/behaviour.spec.ts:22:1 › the language link goes to the twin page
+[5/84] [desktop] › tests/e2e/behaviour.spec.ts:42:1 › the Spanish form speaks Spanish
+[6/84] [desktop] › tests/e2e/pages.spec.ts:13:1 › the population is the 34 pages
+[7/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /
+[8/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/
+[9/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /work/
+[10/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/
+[11/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /work/gotts-roadside/
+[12/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/gotts-roadside/
+[13/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /work/sapphire-beach-club/
+[14/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /work/the-blvd/
+[15/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/sapphire-beach-club/
+[16/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/the-blvd/
+[17/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /work/coopers-cut/
+[18/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/coopers-cut/
+[19/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /work/mm-by-morimoto/
+[20/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/mm-by-morimoto/
+[21/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /work/mr-chow/
+[22/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/mr-chow/
+[23/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /work/three-maries-jazz-club/
+[24/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/three-maries-jazz-club/
+[25/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /work/gerber-group/
+[26/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/gerber-group/
+[27/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /work/clydes/
+[28/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/clydes/
+[29/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /services/
+[30/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/servicios/
+[31/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /studio/
+[32/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/estudio/
+[33/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /how-we-work/
+[34/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/como-trabajamos/
+[35/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /contact/
+[36/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/contacto/
+[37/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /privacy/
+[38/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/privacidad/
+[39/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /terms/
+[40/84] [desktop] › tests/e2e/pages.spec.ts:16:3 › page /es/terminos/
+[41/84] [desktop] › tests/e2e/pages.spec.ts:36:3 › 404 /c2517-no-such-page/
+[42/84] [desktop] › tests/e2e/pages.spec.ts:36:3 › 404 /es/c2517-no-such-page/
+[43/84] [phone] › tests/e2e/behaviour.spec.ts:4:1 › the phone menu opens and closes, by button and by Escape
+[44/84] [phone] › tests/e2e/behaviour.spec.ts:16:1 › the headline rolls through its words
+[45/84] [phone] › tests/e2e/behaviour.spec.ts:22:1 › the language link goes to the twin page
+[46/84] [phone] › tests/e2e/behaviour.spec.ts:29:1 › the form refuses empty fields in the page, then posts JSON and thanks the visitor
+[47/84] [phone] › tests/e2e/behaviour.spec.ts:42:1 › the Spanish form speaks Spanish
+[48/84] [phone] › tests/e2e/pages.spec.ts:13:1 › the population is the 34 pages
+[49/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /
+[50/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/
+[51/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /work/
+[52/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/
+[53/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /work/gotts-roadside/
+[54/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/gotts-roadside/
+[55/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /work/sapphire-beach-club/
+[56/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/sapphire-beach-club/
+[57/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /work/the-blvd/
+[58/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/the-blvd/
+[59/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /work/coopers-cut/
+[60/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/coopers-cut/
+[61/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /work/mm-by-morimoto/
+[62/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/mm-by-morimoto/
+[63/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /work/mr-chow/
+[64/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/mr-chow/
+[65/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /work/three-maries-jazz-club/
+[66/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/three-maries-jazz-club/
+[67/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /work/gerber-group/
+[68/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/gerber-group/
+[69/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /work/clydes/
+[70/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/trabajos/clydes/
+[71/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /services/
+[72/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/servicios/
+[73/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /studio/
+[74/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/estudio/
+[75/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /how-we-work/
+[76/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/como-trabajamos/
+[77/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /contact/
+[78/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/contacto/
+[79/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /privacy/
+[80/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/privacidad/
+[81/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /terms/
+[82/84] [phone] › tests/e2e/pages.spec.ts:16:3 › page /es/terminos/
+[83/84] [phone] › tests/e2e/pages.spec.ts:36:3 › 404 /c2517-no-such-page/
+[84/84] [phone] › tests/e2e/pages.spec.ts:36:3 › 404 /es/c2517-no-such-page/
+  1 skipped
+  83 passed (20.0s)
