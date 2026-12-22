@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "cf:build": "opennextjs-cloudflare build",
+    "cf:build": "opennextjs-cloudflare build && node scripts/edge-data.mjs",
     "parity": "node checks/parity.mjs",
     "prebuild": "node scripts/versions.mjs"
   },

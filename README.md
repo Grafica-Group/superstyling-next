@@ -22,9 +22,12 @@ request ─► Cloudflare static assets ── a file in public/ (CSS, fonts, pi
               ▼
            cf-worker.mjs ─► worker/edge.mjs route()
               │  a page address without its slash ─► 307 to it (as the static site answered)
-              │  /api/<anything but contact or revalidate> ─► the 404 page
+              │  an address that cannot be a page (a missing file, /wp-admin/, /api/<other>) ─► the 404 page, without loading Next
               ▼
-           OpenNext ─► Next.js App Router
+           OpenNext ─► a page already in the cache ─► answered without loading the Next server (cache interception)
+              │  not in the cache, or an API route
+              ▼
+           Next.js App Router
               │  14 interior pages and 2 homes: static, rendered at build
               │  /work/<slug>/ and /es/trabajos/<slug>/: Server Components reading D1 through unstable_cache
               │      (tags `cases` and `case:<slug>`, revalidate 3600), cached in R2, tag times in D1
@@ -48,8 +51,12 @@ request ─► Cloudflare static assets ── a file in public/ (CSS, fonts, pi
 - **Root layouts per language and kind of page** (`app/(en-home)`, `app/(en)`, `app/(es-home)`, `app/(es)`), so `<html lang>` is
   right from the server and the Spanish paths are real routes, not a rewrite.
 - **The 404 page.** Next 16 renders a dynamic `notFound()` only in the browser (measured with `next start` as well as on workerd),
-  and this site sends no runtime to the browser. The two 404 pages are prerendered routes (`/lost/`, `/es/lost/`), and the Worker
-  serves the one in the address's language with status 404.
+  and this site sends no runtime to the browser. The two 404 pages are prerendered routes (`/lost/`, `/es/lost/`); the build bakes
+  them into the Worker (`scripts/edge-data.mjs`), which serves the one in the address's language with status 404.
+- **Inside the free plan's 10 ms of CPU.** Loading the Next server costs more than that, and on 21/12/2026 a scanner asking for 1,145
+  missing backup files had about 690 requests stopped. So the Worker knows the site's own addresses from Next's manifest and answers
+  every other one itself, and cached pages skip the Next server too. Same burst on staging, before and after: 93 requests stopped,
+  then 0 (`checks/out/cpu-staging-burst-red.txt`, `cpu-staging-burst-green.txt`). The build stops if a sitemap address would be refused.
 - **The contact form's email.** `cloudflare:email` cannot be loaded from inside the Next server bundle on workerd (measured:
   «Dynamic require of "cloudflare:email" is not supported»). `cf-worker.mjs` imports `EmailMessage`, which wrangler resolves, and
   hands the class to the Route Handler under a named symbol (`lib/email-message.ts`).
@@ -75,7 +82,7 @@ npm ci
 node scripts/versions.mjs && node scripts/seed.ts
 npx wrangler d1 execute superstyling-cases-preview --env preview --local --file migrations/0001_case_studies.sql
 npx wrangler d1 execute superstyling-cases-preview --env preview --local --file seed/case_studies.sql
-npx opennextjs-cloudflare build
+npm run cf:build                                  # OpenNext's build, then scripts/edge-data.mjs
 npx opennextjs-cloudflare populateCache local --env preview
 npx wrangler dev --env preview --local --port 8787        # http://localhost:8787
 ```
@@ -99,6 +106,7 @@ Their output is in `checks/out/`.
 | `node checks/checklist.mjs <origin>` | the Design Reviewer Checklist items a machine can measure: favicon, one first h1, no repeated picture, no sideways scroll at its breakpoints, Tab focus visible, two bar CTAs at most on a phone | `PLANT=1` removes every focus state: 334 findings, exit 1 |
 | `node checks/isr.mjs <origin> <path> <probe> old\|new` | a changed D1 row is not served until the page is revalidated, then is | the `new` read right after the change: exit 1 |
 | `node checks/lighthouse.mjs <origin>` | Lighthouse mobile performance at or above 95 on `/` and `/es/` | a 3,000 ms, 40 kbps network: 55, exit 1 |
+| `node checks/cpu.mjs <worker> <origin> burst\|junk\|pages\|cases` | under load, every answer is the expected one and no invocation passes the CPU limit | `burst` on the build before the fix: 93 of 1,145 stopped |
 | `BASE=<origin> node checks/overlap.mjs` | no heading overlaps text or a shape, none leaves its box, on 36 pages at 1920 to 375 px | `BREAK=1`: exit 1, both kinds found |
 
 ## What differs from the static site
@@ -111,25 +119,21 @@ and the overlap and Playwright checks hold the layout and the behaviour. In the 
   language link is named «ES, Español» (it was «Español», while it shows «ES»), and each card's picture link on Work is named like
   the home's cards (it had no name).
 - **Added by React and Next, kept:** preload hints for `site.css` and the bar's logo, `crossorigin=""` written on the font
-  preloads, and the response headers `Vary: rsc, …` and `x-nextjs-cache` / `x-nextjs-prerender` / `x-nextjs-stale-time` on pages.
-  None changes what is shown or indexed; `x-nextjs-cache` is how the ISR checks and the rollback read tell the builds apart.
+  preloads, and the response headers `Vary: rsc, …` and `x-nextjs-cache` / `x-nextjs-prerender` / `x-nextjs-stale-time` on pages
+  (`x-opennext-cache` when the cache answered without Next). None changes what is shown or indexed; the cache header is how the ISR checks and the rollback read tell the builds apart.
 - **Removed, to match:** the `twitter:title` and `twitter:description` tags Next derives from Open Graph (the static site had
   `twitter:card` only), and Next's own scripts (see «No React in the browser»). Redirects, the sitemap and the 404 pages carry the static site's
   header set.
 - **Measured differences left as they are, none visible or indexed** (C2517's critic, confirmed on production after the deploy):
   each font preload is written twice (6 preload tags on `/`, 2 before), and the 404 pages carry preloads too; pages answer
   `text/html; charset=utf-8` (was `text/html`); `/contact.html` reaches `/contact/` in two 307s (`/contact`, then `/contact/`; was
-  one); a missing address without its slash answers 307 then 404 (was 404); `/sitemap.xml/` answers 200 (was 404).
-- **A follow-up, not fixed in C2517:** a 404 under `/api/` (`/api/x`) answers without the header set (no CSP, no HSTS) and with
-  Next's `cache-control: s-maxage=31536000`, because `worker/edge.mjs`'s `finish()` leaves every `/api/` answer to Next. The page
-  carries no script of its own and Worker answers on a custom domain are not stored by Cloudflare's cache, so the cost is the missing
-  headers on one error page; fixing it means a rebuild and the full set of reads again.
+  one); a missing address without its slash answers 307 then 404 (was 404).
 - **The contact binding** no longer names its destination in the config (the repository is meant to be public); the destination is
   a var passed at deploy and read back from the version. The sender restriction is unchanged.
 
 ## Deploy and the way back
 
-`deploy/ROLLBACK-2517.md`: the production deploy, the version to roll back to, the staging rehearsal and the reads after.
+`deploy/ROLLBACK-15.3.1.md`: the CPU fix, on staging and not yet in production. `deploy/ROLLBACK-2517.md`: the production deploy, the version to roll back to, the staging rehearsal and the reads after.
 
 ## Known limits
 
@@ -148,6 +152,8 @@ and the overlap and Playwright checks hold the layout and the behaviour. In the 
 - **Staging shares production's database and tag cache** (`superstyling-cases`, bound as `DB` and `NEXT_TAG_CACHE_D1`); a
   revalidation from staging marks the tag for production too. Staging writes nothing there by itself, and the page cache is
   separate (R2 prefixes `staging` and `production`).
+- A guessed case address (`/work/<anything>/`) still loads Next once, because its slugs live in D1; so does the first render of a case page
+  and its hourly rebuild. The free plan tolerates occasional overruns, not a sustained run of them.
 - The memory queue regenerates a stale page in the isolate that served it; a site with heavy traffic would use the Durable Object
   queue, at the cost of a migration.
 

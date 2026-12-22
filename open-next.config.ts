@@ -9,10 +9,12 @@ import memoryQueue from '@opennextjs/cloudflare/overrides/queue/memory-queue';
  * - tag revalidations live in D1 (binding NEXT_TAG_CACHE_D1, table `revalidations`), so revalidateTag() is seen by every isolate;
  * - a stale page is re-rendered in the same isolate after its answer (memory queue). No Durable Object: the Worker keeps no
  *   migration, so `wrangler rollback` to a version from before this build stays possible.
+ * - a page already in the cache is answered before the Next server is loaded (cache interception), which is what keeps it near the
+ *   free plan's 10 ms of CPU; such an answer says x-opennext-cache, one rendered by Next says x-nextjs-cache.
  */
 export default defineCloudflareConfig({
   incrementalCache: r2IncrementalCache,
   tagCache: d1NextTagCache,
   queue: memoryQueue,
-  enableCacheInterception: false,
+  enableCacheInterception: true,
 });

@@ -1,0 +1,5 @@
+The red: the same 1,145 names on staging af1c3685-7508-4be8-9f71-660efcbb342e, the build production serves (BUILD_ID gjMtr-a-KdxQzKlykB1WI),
+before the fix, read by the script checks/cpu.mjs was then written from (same list, same pace, same tail).
+60 s:  2026-12-22T17:31:08Z to 17:32:08Z  1,134 answers of 404, 11 of 503 «exceeded resource limits»; tail read 129: 1 exceededCpu; CPU ms P50 23, P95 55, P99 302, max 403; over 10 ms: 124
+180 s: 2026-12-22T17:32:30Z to 17:35:30Z  1,052 answers of 404, 93 of 503 «exceeded resource limits»; tail read 314: 16 exceededCpu; CPU ms P50 16, P95 43, P99 178, max 302; over 10 ms: 287
+Production's home page, read every 10 s beside both: 24 of 24 answered 200.

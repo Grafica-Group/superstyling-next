@@ -1,0 +1,5 @@
+cpu: pages on superstyling-staging, 2026-12-22T17:38:59.347Z to 2026-12-22T17:39:44.396Z
+sent 340, answers {"200":340}, expected 200
+tail: 54 invocations read, versions c34d4c1b-067d-4f4a-91d2-b0d835344746, outcomes {"ok":54}
+CPU ms: P50 2, P95 5, P99 6, max 6; over 10 ms: 0 of 54
+cpu: GREEN, every answer as expected, none stopped

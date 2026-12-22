@@ -1,0 +1,5 @@
+cpu: junk on superstyling-staging, 2026-12-22T17:39:56.553Z to 2026-12-22T17:40:16.617Z
+sent 200, answers {"404":200}, expected 404
+tail: 40 invocations read, versions c34d4c1b-067d-4f4a-91d2-b0d835344746, outcomes {"ok":40}
+CPU ms: P50 0, P95 0, P99 0, max 0; over 10 ms: 0 of 40
+cpu: GREEN, every answer as expected, none stopped
