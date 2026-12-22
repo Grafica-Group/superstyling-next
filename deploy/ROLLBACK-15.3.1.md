@@ -35,3 +35,21 @@ A red rolls back before anything else. `checks/destination.mjs <new id>` exit 0 
 file 45/45; indexing GREEN; `checks/api.mjs` exit 0; `checks/overlap.mjs` 0; Lighthouse 95 or more; `checks/cpu.mjs superstyling-site
 https://superstyling.dev pages` GREEN (never `burst` there); a case page STALE then HIT after an hour; then stopped requests in
 Cloudflare's analytics at 24 hours and at 7 days, 0 expected.
+
+## Measured on staging (22/12/2026)
+
+| Read | Before, `af1c3685` | After, `c34d4c1b` |
+|---|---|---|
+| 1,145 missing files in 3 minutes | 93 stopped (503), CPU P50 16 ms, P99 178 | 0 stopped, CPU P50 0 ms, max 1 |
+| The same in 1 minute | 11 stopped, CPU P50 23 ms | 0 stopped, CPU P50 0 ms, max 1 |
+| 34 pages, ten passes, cached | not read (production, 15/12 to 22/12: P50 18.3 ms) | 0 stopped, CPU P50 2 ms, max 6 |
+| The same with first renders of case pages in it | | 0 stopped, P50 3 ms, 9 of 54 over 10 ms, max 176 |
+
+- CPU comes from `wrangler tail`, which sampled the bursts (206 of 1,145 on the 3-minute green); 503s and 404s are every request's own
+  answer. Bursts: 17:31Z to 17:35Z (red), 17:36Z to 17:44Z (green). A Cloudflare CPU mail about `superstyling-staging` then is this test.
+- Also green: parity 45/45, API, Playwright and axe 83, overlap 0, checklist 0, Lighthouse 100 and 100, 31 unit tests. The 404 pages are byte
+  for byte today's. Indexing is read on production only (red on any workers.dev address by design).
+- Reds provoked: a page taken out of the manifest stops the build; every address let through to Next fails the unit test; `api.mjs --plant`.
+- Changed answers: `/sitemap.xml/` is 404 (was 200); 404s lose Next's `vary` and `x-nextjs-*` headers; `/api/<other>` gains the security headers.
+- Independent review of 6fa6a19..d6d003f, verdict BLOCK, 2 findings: the 404 build check refused any script and not only Next's (fixed; it never
+  fired here); an accented page address would answer 404 (not a defect here: none exists, and the build stops if the sitemap holds one).

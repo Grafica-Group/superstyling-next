@@ -14,7 +14,7 @@ const { PAGES, CASES } = table(JSON.parse(read('.next/prerender-manifest.json'))
 const bad = [];
 for (const [l, h] of Object.entries(LOST)) {
   if (!h.includes(`<html lang="${l}"`) || !h.includes('<main class="lost">') || !h.endsWith('</html>')) bad.push(`the ${l} 404 page is not the expected page`);
-  if (/<script|\/_next\//.test(h)) bad.push(`the ${l} 404 page still carries Next's runtime`);
+  if (/<script(?![^>]*\ssrc=)|<script[^>]*\ssrc="\/_next\//.test(h)) bad.push(`the ${l} 404 page still carries Next's runtime`);
 }
 const site = [...read(`${app}sitemap.xml.body`).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
 if (!site.length) bad.push('the sitemap holds no address');
