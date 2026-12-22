@@ -133,7 +133,7 @@ and the overlap and Playwright checks hold the layout and the behaviour. In the 
 
 ## Deploy and the way back
 
-`deploy/ROLLBACK-15.3.1.md`: the CPU fix, on staging and not yet in production. `deploy/ROLLBACK-2517.md`: the production deploy, the version to roll back to, the staging rehearsal and the reads after.
+`deploy/ROLLBACK-15.3.1.md`: the CPU fix, live since 22/12/2026. `deploy/ROLLBACK-2517.md`: the production deploy, the version to roll back to, the staging rehearsal and the reads after.
 
 ## Known limits
 

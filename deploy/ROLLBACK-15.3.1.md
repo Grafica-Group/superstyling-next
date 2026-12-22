@@ -1,6 +1,6 @@
 # ROLLBACK-15.3.1: superstyling.dev inside Cloudflare's free CPU limit
 
-gestion row 15.3.1, written 22/12/2026 before any production deploy. **Not deployed to production: that waits for Luis's yes.**
+gestion row 15.3.1, written 22/12/2026 before the production deploy. **Live since 22/12/2026 18:44Z as `d4147e40-222e-4bd9-bf91-8d9cf965c1f4`**, on Luis's «yes to both» (18:43Z).
 
 ## The change
 
@@ -53,3 +53,12 @@ Cloudflare's analytics at 24 hours and at 7 days, 0 expected.
 - Changed answers: `/sitemap.xml/` is 404 (was 200); 404s lose Next's `vary` and `x-nextjs-*` headers; `/api/<other>` gains the security headers.
 - Independent review of 6fa6a19..d6d003f, verdict BLOCK, 2 findings: the 404 build check refused any script and not only Next's (fixed; it never
   fired here); an accented page address would answer 404 (not a defect here: none exists, and the build stops if the sitemap holds one).
+
+## Done in production (22/12/2026)
+
+- 18:44Z: `47760be8` read at 100 %, before-reads saved, the build tested on staging (`eCNIr2VWE6FQj-7ko7U51`) deployed as `d4147e40`.
+- Destination equal (`--plant` exit 1), `CONTACT_OPEN` "yes". Parity 45/45 on both hosts (one title changed in the saved file: RED 1 of 45);
+  indexing GREEN on both; API exit 0; overlap 0; Playwright and axe 83; Lighthouse 100 and 100.
+- `cpu.mjs pages`: 340 of 340 answered 200, 0 stopped, CPU P50 3 ms, P99 12, 1 of 79 read over 10 ms. `burst` was not run here.
+- After an hour: the two case pages read STALE then HIT, parity 45/45 (`checks/out/regeneration-production-15.3.1.txt`).
+- Still to read: stopped requests in Cloudflare's analytics after 23/12 18:44Z and after 29/12 18:44Z, 0 expected.

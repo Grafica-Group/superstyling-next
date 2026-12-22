@@ -1,0 +1,4 @@
+19:49:19Z /work/clydes/ HTTP/2 200  x-opennext-cache: STALE 
+19:49:21Z /es/trabajos/clydes/ HTTP/2 200  x-opennext-cache: STALE 
+19:49:43Z /work/clydes/ HTTP/2 200  x-opennext-cache: HIT 
+19:49:44Z /es/trabajos/clydes/ HTTP/2 200  x-opennext-cache: HIT 
