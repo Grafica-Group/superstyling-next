@@ -61,4 +61,8 @@ Cloudflare's analytics at 24 hours and at 7 days, 0 expected.
   indexing GREEN on both; API exit 0; overlap 0; Playwright and axe 83; Lighthouse 100 and 100.
 - `cpu.mjs pages`: 340 of 340 answered 200, 0 stopped, CPU P50 3 ms, P99 12, 1 of 79 read over 10 ms. `burst` was not run here.
 - After an hour: the two case pages read STALE then HIT, parity 45/45 (`checks/out/regeneration-production-15.3.1.txt`).
-- Still to read: stopped requests in Cloudflare's analytics after 23/12 18:44Z and after 29/12 18:44Z, 0 expected.
+- One day, read 23/12 18:48Z on the Worker's Metrics page in Cloudflare (figures are sampled): **0 stopped** on `d4147e40` since its
+  deploy, about 4,000 requests. Its 32 errors are all «Client disconnected». One burst of about 1,270 requests in one chart step, at
+  06:00Z on 23/12, was served with no 5xx. The control, same page over 7 days: 691 «Exceeded CPU limit», all on `47760be8` (its 913
+  errors are 691 stopped and 222 disconnected).
+- Still to read: stopped requests in Cloudflare's analytics after 29/12 18:44Z, 0 expected.
