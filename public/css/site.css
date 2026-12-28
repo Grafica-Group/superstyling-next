@@ -348,3 +348,30 @@ section { position: relative; }
   .case-top { margin-bottom: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .wshot img { transition: none; } }
+/* phones, 28/12/2026: the buttons inside the first screen, the bar whole at 320, 44 px under every thumb */
+@media (max-width: 760px) {
+  .hero { min-height: min(100svh, 700px); padding: 96px var(--edge) 32px; }
+  .hero-foot { margin-top: 20px; gap: 22px; }
+  .sub { font-size: 17px; }
+  .brand { display: inline-flex; align-items: center; min-height: 44px; }
+  .menu-btn { flex: none; }
+  .lang { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .bar { gap: 4px; }
+  .bar .btn { height: 48px; padding: 0 18px; flex: none; }
+  .bar .lang { flex: none; }
+  .more { padding: 13px 0; background-position: 0 calc(100% - 6px); }
+  .go a { display: inline-block; padding-block: 12px; margin-block: -12px; background-position: 0 calc(100% - 10px); }
+  .foot-group { gap: 0; }
+  .foot-group h4 { margin-bottom: 8px; }
+  .foot-group a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; line-height: 1.25; background-position: 0 calc(100% - 8px); }
+  .tags span { white-space: nowrap; }
+  .lang-foot { display: inline-block; padding: 13px 0; margin: -13px 0; }
+  #start h2, .contact h2 { font-size: min(10.4vw, 60px); }
+  .cases { gap: 56px; }
+}
+@media (max-width: 374px) {
+  .bar { gap: 0; }
+  .bar .btn { padding: 0 12px; font-size: 14px; }
+  .bar .menu-btn, .bar .lang { width: 40px; min-width: 40px; }
+  .brand img { width: 92px; height: 36px; }
+}
