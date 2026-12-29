@@ -1,6 +1,7 @@
 # ROLLBACK-phones-2026-12-28: the phone layout of superstyling.dev
 
-Written 28/12/2026, before the production deploy. Not deployed when this was written.
+Written 28/12/2026, before the production deploy. **Live since 29/12/2026 19:17Z as `4be47918-1479-468c-b280-7474f6424754`**, commit `d550a4f`,
+on Luis's written yes (19:02Z).
 
 ## The change
 
@@ -32,3 +33,9 @@ In git: `git revert <the commit>` on main.
 A red rolls back before anything else: `checks/destination.mjs <new id>` exit 0, `CONTACT_OPEN` "yes", parity `--from` the saved file
 45/45, indexing GREEN, `checks/api.mjs` exit 0, `checks/overlap.mjs` 0, `/` and `/es/` 200, the block in the live stylesheet, and the
 menu at 360 x 640.
+
+## Done in production (29/12/2026)
+
+- `d4147e40` read at 100 % just before; before-reads saved. Destination equal (`--plant` exit 1), `CONTACT_OPEN` "yes".
+- Parity 45/45 (one title changed in the saved file: RED 1 of 45), indexing GREEN, API exit 0 (`--plant` exit 1), overlap 0.
+- `/` and `/es/` at 360 x 640 and 390 x 664: the menu icon shows and opens the menu. With the block removed, the reading is red at 360.
